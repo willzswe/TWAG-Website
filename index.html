@@ -556,12 +556,12 @@
           <a id="theme-play" href="images/hero/landing-2026.mp4" class="inline-flex items-center gap-3 bg-gold text-navy px-5 py-3.5 hover:bg-gold-secondary transition-colors">
             Watch video
           </a>
-          <a href="images/hero/theme-of-the-year.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-3 hover:text-gold transition-colors">
+          <a id="theme-poster-link" href="images/hero/theme-of-the-year.jpg" target="_blank" rel="noopener noreferrer" data-poster-trigger class="inline-flex items-center gap-2 py-3 hover:text-gold transition-colors">
             View poster
           </a>
         </div>
       </div>
-      <a href="images/hero/theme-of-the-year.jpg" target="_blank" rel="noopener noreferrer"
+      <a href="images/hero/theme-of-the-year.jpg" target="_blank" rel="noopener noreferrer" data-poster-trigger
          class="block max-w-[530px] w-full mx-auto rounded-xl overflow-hidden shadow-2xl ring-1 ring-white/15 focus-visible:outline-offset-4">
         <img src="images/hero/theme-of-the-year.jpg" alt="Open the 2026 theme poster featuring Abraham, Shadrach, Meshach and Abednego, and Paul and Silas"
              width="1280" height="1280" class="w-full h-auto" loading="lazy">
@@ -574,6 +574,16 @@
       </div>
       <video id="church-video-player" class="w-full max-h-[74vh] bg-black" preload="none" controls playsinline muted></video>
     </dialog>
+    <dialog id="theme-poster-dialog" aria-labelledby="theme-poster-title" class="m-auto w-[min(94vw,760px)] bg-navy text-white backdrop:bg-black/80">
+      <div class="flex items-center justify-between gap-4 pl-5 pr-2 py-2">
+        <h3 id="theme-poster-title" class="text-sm sm:text-base font-semibold">2026 Theme of the Year — The Faith of Our Fathers</h3>
+        <form method="dialog"><button aria-label="Close poster" class="w-11 h-11 text-xl hover:text-gold"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="bg-black flex items-center justify-center">
+        <img id="theme-poster-image" alt="2026 theme poster featuring Abraham, Shadrach, Meshach and Abednego, and Paul and Silas"
+             width="1280" height="1280" class="w-full h-auto max-h-[80vh] object-contain">
+      </div>
+    </dialog>
   </section>
 
   <!-- ═══════════════ THE GALLERY SECTION (PINTEREST MASONRY) ═══════════════ -->
@@ -583,7 +593,7 @@
       <!-- Gallery Header -->
       <div class="text-center max-w-2xl mx-auto mb-14">
         <h2 class="font-sora text-3xl md:text-4xl lg:text-5xl font-bold text-navy leading-tight mb-4">
-          Life at True Worshippers A/G
+          Life at True Worshippers Assemblies of God
         </h2>
         <p class="font-inter text-muted text-base leading-relaxed">
           Explore visual stories of worship, fellowship, prayer, and community impact captured across our church family.
@@ -1136,7 +1146,7 @@
   <div id="gallery-modal" class="fixed inset-0 z-[2000] hidden items-center justify-center p-3 sm:p-6 md:p-10">
     <div id="gallery-modal-backdrop" class="absolute inset-0 bg-navy/95 backdrop-blur-md"></div>
     
-    <div class="relative z-10 max-w-6xl w-full bg-surface rounded-2xl overflow-y-auto lg:overflow-hidden shadow-2xl border border-borderSubtle flex flex-col lg:flex-row max-h-[92vh]">
+    <div class="relative z-10 max-w-5xl w-full bg-navy rounded-2xl overflow-hidden shadow-2xl border border-white/10 max-h-[92vh]">
       
       <!-- Close Button -->
       <button id="gallery-modal-close" aria-label="Close photo preview" class="absolute top-4 right-4 z-30 w-11 h-11 rounded-none bg-navy/80 text-white hover:bg-gold hover:text-navy flex items-center justify-center transition-all shadow-lg active:scale-95">
@@ -1144,7 +1154,7 @@
       </button>
 
       <!-- Image Display Stage with Prev & Next Arrow Controls -->
-      <div class="lg:w-3/5 xl:w-2/3 bg-navy flex items-center justify-center p-4 sm:p-6 relative min-h-[350px] lg:min-h-[550px] max-h-[65vh] lg:max-h-[85vh] overflow-hidden group">
+      <div class="w-full bg-navy flex items-center justify-center p-4 sm:p-6 relative min-h-[350px] lg:min-h-[550px] h-[85vh] max-h-[92vh] overflow-hidden group">
         
         <!-- Prev Arrow -->
         <button id="gallery-modal-prev" aria-label="Previous photo" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-none bg-navy/70 border border-white/20 text-white hover:bg-gold hover:text-navy hover:border-gold flex items-center justify-center transition-all shadow-xl active:scale-95">
@@ -1162,18 +1172,6 @@
         <!-- Counter Indicator -->
         <div class="absolute bottom-4 left-6 z-20 px-3 py-1 rounded-full bg-navy/80 border border-white/10 text-white/80 font-sora text-xs font-semibold">
           <span id="gallery-modal-counter">1 / 25</span>
-        </div>
-      </div>
-
-      <!-- Info Details Panel -->
-      <div class="lg:w-2/5 xl:w-1/3 p-6 sm:p-8 flex flex-col justify-center bg-surface border-t lg:border-t-0 lg:border-l border-borderSubtle/60 shrink-0">
-        <span id="gallery-modal-category" class="inline-block px-4 py-1.5 rounded-full border-2 border-dashed border-navy bg-transparent text-navy font-sora text-xs font-bold uppercase tracking-wider mb-4 w-max max-w-full truncate"></span>
-        <h3 id="gallery-modal-title" class="font-sora text-xl sm:text-2xl lg:text-2xl xl:text-3xl font-bold text-navy leading-tight mb-4 break-words"></h3>
-        <p id="gallery-modal-desc" class="font-inter text-sm lg:text-base text-muted leading-relaxed mb-6"></p>
-        
-        <!-- Footer Branding -->
-        <div class="pt-6 border-t border-borderSubtle/40 flex items-center justify-between">
-          <span class="font-sora text-xs font-semibold text-muted uppercase tracking-wider">True Worshippers A/G</span>
         </div>
       </div>
 

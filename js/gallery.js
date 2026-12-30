@@ -11,9 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
 function initGalleryLightbox() {
   const modal = document.getElementById('gallery-modal');
   const modalImg = document.getElementById('gallery-modal-img');
-  const modalTitle = document.getElementById('gallery-modal-title');
-  const modalCategory = document.getElementById('gallery-modal-category');
-  const modalDesc = document.getElementById('gallery-modal-desc');
   const modalCounter = document.getElementById('gallery-modal-counter');
   const closeBtn = document.getElementById('gallery-modal-close');
   const backdrop = document.getElementById('gallery-modal-backdrop');
@@ -43,15 +40,10 @@ function initGalleryLightbox() {
 
     const imgSrc = card.getAttribute('data-src') || card.querySelector('img')?.src;
     const title = card.getAttribute('data-title') || '';
-    const category = card.getAttribute('data-category') || '';
-    const desc = card.getAttribute('data-desc') || '';
 
     if (imgSrc) {
       modalImg.src = imgSrc;
       modalImg.alt = title;
-      if (modalTitle) modalTitle.textContent = title;
-      if (modalCategory) modalCategory.textContent = category;
-      if (modalDesc) modalDesc.textContent = desc;
       if (modalCounter) modalCounter.textContent = `${currentIndex + 1} / ${pins.length}`;
     }
   };
