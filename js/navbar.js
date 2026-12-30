@@ -57,6 +57,10 @@ function initNavbar() {
 
   // ─── Mobile menu toggle ───
   if (toggle && mobileMenu && overlay) {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    desktop.addEventListener('change', event => {
+      if (event.matches && !mobileMenu.inert) closeMobileMenu(toggle, mobileMenu, overlay);
+    });
     toggle.addEventListener('click', () => {
       const isOpen = mobileMenu.classList.contains('navbar__mobile-menu--open');
 
@@ -101,16 +105,20 @@ function initNavbar() {
 
 function openMobileMenu(toggle, menu, overlay) {
   toggle.classList.add('navbar__toggle--active');
+  menu.inert = false;
   menu.classList.add('navbar__mobile-menu--open');
   overlay.classList.add('navbar__mobile-overlay--active');
   menu.classList.remove('translate-x-full');
   overlay.classList.remove('opacity-0', 'pointer-events-none');
   document.body.style.overflow = 'hidden';
   toggle.setAttribute('aria-expanded', 'true');
+  menu.querySelector('#navbar-mobile-close')?.focus({preventScroll: true});
 }
 
 function closeMobileMenu(toggle, menu, overlay) {
   toggle.classList.remove('navbar__toggle--active');
+  if (menu.contains(document.activeElement)) toggle.focus({preventScroll: true});
+  menu.inert = true;
   menu.classList.remove('navbar__mobile-menu--open');
   overlay.classList.remove('navbar__mobile-overlay--active');
   menu.classList.add('translate-x-full');

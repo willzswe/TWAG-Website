@@ -16,6 +16,8 @@ function initBoardSlider() {
 
   const autoPlayInterval = 4000; // Auto scroll every 4 seconds
   let timer = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  reducedMotion.addEventListener('change', startAutoPlay);
 
   function getScrollAmount() {
     const firstCard = slider.firstElementChild;
@@ -30,24 +32,24 @@ function initBoardSlider() {
     const maxScroll = slider.scrollWidth - slider.clientWidth;
     if (slider.scrollLeft >= maxScroll - 20) {
       // Loop back to start smoothly
-      slider.scrollTo({ left: 0, behavior: 'smooth' });
+      slider.scrollTo({ left: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     } else {
-      slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      slider.scrollBy({ left: scrollAmount, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     }
   }
 
   function scrollPrev() {
     const scrollAmount = getScrollAmount();
     if (slider.scrollLeft <= 20) {
-      slider.scrollTo({ left: slider.scrollWidth, behavior: 'smooth' });
+      slider.scrollTo({ left: slider.scrollWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     } else {
-      slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      slider.scrollBy({ left: -scrollAmount, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     }
   }
 
   function startAutoPlay() {
     stopAutoPlay();
-    timer = setInterval(scrollNext, autoPlayInterval);
+    if (!reducedMotion.matches && !document.hidden) timer = setInterval(scrollNext, autoPlayInterval);
   }
 
   function stopAutoPlay() {

@@ -151,6 +151,7 @@
     }
   </style>
 
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="font-sora font-normal bg-cream text-navy leading-relaxed min-h-screen flex flex-col justify-between pt-[64px] sm:pt-[76px] lg:pt-[84px] overflow-x-hidden">
 
@@ -168,7 +169,7 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <div class="hidden md:flex items-center gap-1 lg:gap-2 xl:gap-3" id="navbar-links">
+      <div class="hidden lg:flex items-center gap-1 lg:gap-2 xl:gap-3" id="navbar-links">
         <a href="index.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="home">Home</a>
         <a href="about.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="about">About Us</a>
         <a href="events.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="events">Events</a>
@@ -178,10 +179,10 @@
       </div>
 
       <!-- CTA Button -->
-      <a href="contact.html" class="hidden md:inline-flex items-center justify-center px-4 lg:px-6 py-2.5 ml-2 font-sora text-[11px] lg:text-[13px] font-semibold text-navy bg-gold rounded-none tracking-[0.5px] uppercase whitespace-nowrap transition-all duration-200 hover:bg-gold-secondary hover:-translate-y-[1px] active:translate-y-0" data-page="contact">Contact Us</a>
+      <a href="contact.html" class="hidden lg:inline-flex items-center justify-center px-4 lg:px-6 py-2.5 ml-2 font-sora text-[11px] lg:text-[13px] font-semibold text-navy bg-gold rounded-none tracking-[0.5px] uppercase whitespace-nowrap transition-all duration-200 hover:bg-gold-secondary hover:-translate-y-[1px] active:translate-y-0" data-page="contact">Contact Us</a>
 
       <!-- Mobile Toggle -->
-      <button class="md:hidden flex flex-col justify-center items-center w-[36px] h-[36px] p-0 z-[1001] cursor-pointer bg-navy rounded-none navbar__toggle shrink-0" id="navbar-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <button class="lg:hidden flex flex-col justify-center items-center w-[36px] h-[36px] p-0 z-[1001] cursor-pointer bg-navy rounded-none navbar__toggle shrink-0" id="navbar-toggle" aria-controls="navbar-mobile-menu" aria-label="Toggle menu" aria-expanded="false">
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white mb-[4px] transition-all duration-300"></span>
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white mb-[4px] transition-all duration-300"></span>
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white transition-all duration-300"></span>
@@ -193,7 +194,7 @@
   <div class="fixed inset-0 bg-navy/50 backdrop-blur-sm z-[999] opacity-0 transition-opacity duration-300 pointer-events-none navbar__mobile-overlay" id="navbar-mobile-overlay"></div>
 
   <!-- Mobile Drawer Menu -->
-  <nav class="fixed top-0 right-0 w-[min(340px,85vw)] h-screen bg-navy z-[1005] flex flex-col pt-[56px] sm:pt-[64px] px-[24px] sm:px-[32px] pb-[32px] translate-x-full transition-transform duration-300 overflow-y-auto navbar__mobile-menu" id="navbar-mobile-menu" aria-label="Mobile navigation">
+  <nav class="fixed top-0 right-0 w-[min(340px,85vw)] h-screen bg-navy z-[1005] flex flex-col pt-[56px] sm:pt-[64px] px-[24px] sm:px-[32px] pb-[32px] translate-x-full transition-transform duration-300 overflow-y-auto navbar__mobile-menu" id="navbar-mobile-menu" inert aria-label="Mobile navigation">
     <!-- Minimal Close Button -->
     <button class="absolute top-4 right-5 p-2 text-white/80 hover:text-gold transition-colors cursor-pointer" id="navbar-mobile-close" aria-label="Close menu">
       <i class="fa-solid fa-xmark text-[22px]"></i>
@@ -235,7 +236,7 @@
     </section>
 
     <section class="max-w-[1280px] mx-auto px-6 md:px-12 py-12 lg:py-20 grid lg:grid-cols-[.8fr_1.2fr] gap-12 xl:gap-24" aria-labelledby="office-heading">
-      <div class="min-w-0 lg:pt-5">
+      <div data-reveal class="min-w-0 lg:pt-5">
         <h2 id="office-heading" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Church office</h2>
         <p class="mt-3 font-inter text-muted">Monday to Friday, 9:00 AM – 5:00 PM</p>
         <div class="mt-7 border-y border-navy/15 divide-y divide-navy/15">
@@ -262,7 +263,7 @@
         </div>
       </div>
 
-      <div id="write" class="min-w-0 scroll-mt-28 bg-white border border-navy/10 rounded-2xl p-5 sm:p-8 lg:p-9">
+      <div data-reveal id="write" class="min-w-0 scroll-mt-28 bg-white border border-navy/10 rounded-2xl p-5 sm:p-8 lg:p-9">
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Write to us</h2>
         <p class="mt-2 text-muted text-sm font-inter">You’ll review and send your message in your email app.</p>
         <form id="contact-form" class="mt-6 grid sm:grid-cols-2 gap-5 text-sm font-semibold">
@@ -298,7 +299,7 @@
       </div>
     </section>
 
-    <section id="visit" class="bg-white border-t border-borderSubtle/60 scroll-mt-20">
+    <section data-reveal id="visit" class="bg-white border-t border-borderSubtle/60 scroll-mt-20">
       <div class="max-w-[1280px] mx-auto px-6 md:px-12 py-12 lg:py-20 grid lg:grid-cols-[.8fr_1.2fr] gap-9 lg:gap-12 xl:gap-24">
         <div>
           <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Visit us</h2>
@@ -325,7 +326,7 @@
   <footer class="bg-navy text-white pt-20 pb-10 border-t border-gold/30 mt-auto" role="contentinfo">
     <div class="max-w-[1400px] mx-auto px-6 md:px-12">
       
-      <!-- Top Grid: 4 Columns -->
+      <!-- Church information -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
         
         <!-- Col 1: Logo & Church Info (lg:col-span-4) -->
@@ -445,6 +446,7 @@
   </button>
 
   <script src="js/navbar.js"></script>
+  <script src="js/reveal.js" defer></script>
   <script src="js/contact.js"></script>
 </body>
 </html>

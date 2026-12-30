@@ -10,13 +10,82 @@ function initLiveLink() {
       clearTimeout(reset);
       reset = setTimeout(() => { label.textContent = 'Copy link'; }, 2500);
     } catch {
-      window.prompt('Copy the Sunday broadcast link', channel.href);
+      window.prompt('Copy the broadcast link', channel.href);
     }
   });
 }
 
+function initBroadcast() {
+  const card = document.getElementById('live-channel');
+  const youtube = document.getElementById('watch-youtube');
+  const copy = document.getElementById('copy-live');
+  const image = card.querySelector('img');
+  const title = document.getElementById('replay-title');
+  const status = document.getElementById('broadcast-status');
+  const liveUrl = youtube.href;
+  const original = { id: new URL(card.href).searchParams.get('v'), title: title.textContent, live: false };
+  let replay = original;
+  let current = original;
+  let pending = false;
+  let lastSuccess = 0;
+
+  function show(stream) {
+    if (stream.id === current.id && stream.live === current.live && stream.title === current.title) return;
+    const url = 'https://www.youtube.com/watch?v=' + stream.id;
+    youtube.href = stream.live ? url : liveUrl;
+    card.href = url;
+    card.classList.toggle('broadcast-updated', stream !== original);
+    status.textContent = stream.live ? 'Live now' : 'Service replay';
+    title.textContent = stream.title;
+    copy.setAttribute('aria-label', stream.live ? 'Copy link to the live stream' : 'Copy link to the service replay');
+
+    if (current.id !== stream.id) {
+      const base = 'https://i.ytimg.com/vi/' + stream.id + '/';
+      image.onerror = () => {
+        image.onerror = () => {
+          image.onerror = null;
+          image.src = 'images/hero/hero-worship.jpg';
+        };
+        image.src = base + 'hqdefault.jpg';
+      };
+      image.src = base + 'maxresdefault.jpg';
+    }
+    current = stream;
+  }
+
+  async function refresh() {
+    if (pending || document.hidden) return;
+    pending = true;
+    try {
+      const response = await fetch('/api/live', { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('Broadcast unavailable');
+      const stream = await response.json();
+      if (!/^[\w-]{11}$/.test(stream?.id || '') || typeof stream.live !== 'boolean' || !stream.title) {
+        throw new Error('Invalid broadcast');
+      }
+      lastSuccess = Date.now();
+      // Keep the church's custom title and speaker only on the original replay.
+      if (!stream.live) replay = stream.id === original.id ? original : stream;
+      show(stream.live ? stream : replay);
+    } catch {
+      // Keep the last replay available on static hosts and during YouTube outages.
+      if (current.live && Date.now() - lastSuccess >= 120000) show(replay);
+    } finally {
+      pending = false;
+    }
+  }
+
+  if (location.protocol !== 'file:') {
+    refresh();
+    setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('online', refresh);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initLiveLink();
+  initBroadcast();
 });
 
 // Ghana observes GMT year-round. Keep the schedule independent of the visitor's clock zone.
@@ -33,18 +102,56 @@ function sundayService(now) {
 
 function serviceCalendarUrl(start, end) {
   const stamp = date => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const event = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TWAG//Sunday Service//EN',
-    'BEGIN:VEVENT',
-    'UID:sunday-' + stamp(start) + '@twag-website.vercel.app',
-    'DTSTAMP:' + stamp(new Date()),
-    'DTSTART:' + stamp(start),
-    'DTEND:' + stamp(end),
-    'SUMMARY:Sunday Service at True Worshippers A/G',
-    'LOCATION:Main Sanctuary\\, Old Tafo-Abono\\, Kumasi\\, Ghana',
-    'END:VEVENT', 'END:VCALENDAR', ''
-  ].join('\r\n');
-  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(event);
+  const event = new URL('https://calendar.google.com/calendar/r/eventedit');
+  event.search = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Sunday Service at True Worshippers A/G',
+    dates: stamp(start) + '/' + stamp(end),
+    stz: 'Africa/Accra',
+    etz: 'Africa/Accra',
+    location: 'Main Sanctuary, Old Tafo-Abono, Kumasi, Ghana',
+    details: 'Watch online at https://www.youtube.com/@trueworshippersag/live'
+  });
+  // Keep the event intact through sign-in instead of redirecting to Google's product page.
+  const google = new URL('https://accounts.google.com/AccountChooser');
+  google.searchParams.set('continue', event.href);
+  return google.href;
+}
+
+// Keep one readable value per time unit and animate only the digits that change.
+function createFlipPair(value) {
+  value.classList.add('sr-only');
+  const cards = Array.from({length: 2}, () => {
+    const card = document.createElement('span');
+    card.className = 'flip-card';
+    card.setAttribute('aria-hidden', 'true');
+    value.parentElement.append(card);
+    return card;
+  });
+
+  return (number, animate) => {
+    const next = String(number).padStart(2, '0');
+    if (value.textContent !== next) value.textContent = next;
+    cards.forEach((card, i) => {
+      const previous = card.dataset.digit;
+      if (previous === next[i] && animate) return;
+      card.replaceChildren();
+      card.dataset.digit = next[i];
+      if (!animate || previous === undefined || previous === next[i]) return;
+
+      // The old lower half stays in place until the new one folds over it.
+      const base = document.createElement('span');
+      base.className = 'flip-half';
+      base.dataset.digit = previous;
+      const outgoing = base.cloneNode();
+      outgoing.classList.add('flip-out');
+      const incoming = base.cloneNode();
+      incoming.classList.add('flip-in');
+      incoming.dataset.digit = next[i];
+      incoming.addEventListener('animationend', () => card.replaceChildren(), {once: true});
+      card.append(base, outgoing, incoming);
+    });
+  };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -54,7 +161,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const heading = document.getElementById('service-heading');
   const date = document.getElementById('service-date');
   const calendar = document.getElementById('service-calendar');
-  const digits = timer.querySelectorAll('.service-digit span');
+  const pairs = Array.from(timer.querySelectorAll('.service-digit > span'), createFlipPair);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let previousSeconds;
   const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'UTC' });
 
   let wasInProgress;
@@ -83,10 +192,9 @@ document.addEventListener('DOMContentLoaded', () => {
       Math.floor(seconds / 60) % 60,
       seconds % 60
     ];
-    digits.forEach((digit, i) => {
-      const value = String(values[i]).padStart(2, '0');
-      if (digit.textContent !== value) digit.textContent = value;
-    });
+    const animate = !document.hidden && !reducedMotion.matches && previousSeconds === seconds + 1;
+    pairs.forEach((update, i) => update(values[i], animate));
+    previousSeconds = seconds;
   }
 
   updateCountdown();

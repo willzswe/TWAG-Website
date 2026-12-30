@@ -121,6 +121,7 @@
     .navbar__mobile-link--active { color: #fccf1c !important; font-weight: 600; }
   </style>
 
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="font-sora font-normal bg-cream text-navy leading-relaxed min-h-screen flex flex-col justify-between pt-[64px] sm:pt-[76px] lg:pt-[84px] overflow-x-hidden">
 
@@ -138,7 +139,7 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <div class="hidden md:flex items-center gap-1 lg:gap-2 xl:gap-3" id="navbar-links">
+      <div class="hidden lg:flex items-center gap-1 lg:gap-2 xl:gap-3" id="navbar-links">
         <a href="index.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="home">Home</a>
         <a href="about.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="about">About Us</a>
         <a href="events.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="events">Events</a>
@@ -148,10 +149,10 @@
       </div>
 
       <!-- CTA Button -->
-      <a href="contact.html" class="hidden md:inline-flex items-center justify-center px-4 lg:px-6 py-2.5 ml-2 font-sora text-[11px] lg:text-[13px] font-semibold text-navy bg-gold rounded-none tracking-[0.5px] uppercase whitespace-nowrap transition-all duration-200 hover:bg-gold-secondary hover:-translate-y-[1px] active:translate-y-0">Contact Us</a>
+      <a href="contact.html" class="hidden lg:inline-flex items-center justify-center px-4 lg:px-6 py-2.5 ml-2 font-sora text-[11px] lg:text-[13px] font-semibold text-navy bg-gold rounded-none tracking-[0.5px] uppercase whitespace-nowrap transition-all duration-200 hover:bg-gold-secondary hover:-translate-y-[1px] active:translate-y-0">Contact Us</a>
 
       <!-- Mobile Toggle -->
-      <button class="md:hidden flex flex-col justify-center items-center w-[36px] h-[36px] p-0 z-[1001] cursor-pointer bg-navy rounded-none navbar__toggle shrink-0" id="navbar-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <button class="lg:hidden flex flex-col justify-center items-center w-[36px] h-[36px] p-0 z-[1001] cursor-pointer bg-navy rounded-none navbar__toggle shrink-0" id="navbar-toggle" aria-controls="navbar-mobile-menu" aria-label="Toggle menu" aria-expanded="false">
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white mb-[4px] transition-all duration-300"></span>
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white mb-[4px] transition-all duration-300"></span>
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white transition-all duration-300"></span>
@@ -163,7 +164,7 @@
   <div class="fixed inset-0 bg-navy/50 backdrop-blur-sm z-[999] opacity-0 transition-opacity duration-300 pointer-events-none navbar__mobile-overlay" id="navbar-mobile-overlay"></div>
 
   <!-- Mobile Drawer Menu -->
-  <nav class="fixed top-0 right-0 w-[min(340px,85vw)] h-screen bg-navy z-[1005] flex flex-col pt-[56px] sm:pt-[64px] px-[24px] sm:px-[32px] pb-[32px] translate-x-full transition-transform duration-300 overflow-y-auto navbar__mobile-menu" id="navbar-mobile-menu" aria-label="Mobile navigation">
+  <nav class="fixed top-0 right-0 w-[min(340px,85vw)] h-screen bg-navy z-[1005] flex flex-col pt-[56px] sm:pt-[64px] px-[24px] sm:px-[32px] pb-[32px] translate-x-full transition-transform duration-300 overflow-y-auto navbar__mobile-menu" id="navbar-mobile-menu" inert aria-label="Mobile navigation">
     <button class="absolute top-4 right-5 p-2 text-white/80 hover:text-gold transition-colors cursor-pointer" id="navbar-mobile-close" aria-label="Close menu">
       <i class="fa-solid fa-xmark text-[22px]"></i>
     </button>
@@ -213,7 +214,7 @@
         </div>
 
         <!-- Filter Category Pills -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12 sm:mb-16">
+        <div class="department-filters flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-12">
           <button onclick="filterDepartments('all', this)" class="dept-filter-btn px-4 sm:px-5 py-2 rounded-none font-sora text-xs font-bold border transition-all duration-300 bg-navy text-gold border-navy shadow-md">
             All Departments
           </button>
@@ -238,10 +239,10 @@
         </div>
 
         <!-- 17 Department Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="dept-grid">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 xl:gap-8" id="dept-grid">
 
           <!-- Card 1: THE SAPPHIRE -->
-          <div class="dept-card bg-surface rounded-3xl border border-borderSubtle/60 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group" data-category="worship">
+          <div data-reveal class="dept-card bg-surface rounded-3xl border border-borderSubtle/60 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group" data-category="worship">
             <div>
               <div class="relative h-56 overflow-hidden bg-navy">
                 <img src="images/ministries/sapphire-group.jpg" alt="The Sapphire" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -274,7 +275,7 @@
           </div>
 
           <!-- Card 2: MELODIOUS CHOIR -->
-          <div class="dept-card bg-surface rounded-3xl border border-borderSubtle/60 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group" data-category="worship">
+          <div data-reveal class="dept-card bg-surface rounded-3xl border border-borderSubtle/60 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group" data-category="worship">
             <div>
               <div class="relative h-56 overflow-hidden bg-navy">
                 <img src="images/ministries/melodious-choir-group.jpg" alt="Melodious Choir" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -307,7 +308,7 @@
           </div>
 
           <!-- Card 3: YOUTH MINISTRY -->
-          <div class="dept-card bg-surface rounded-3xl border border-borderSubtle/60 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group" data-category="youth">
+          <div data-reveal class="dept-card bg-surface rounded-3xl border border-borderSubtle/60 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group" data-category="youth">
             <div>
               <div class="relative h-56 overflow-hidden bg-navy">
                 <img src="images/ministries/youth-group.jpg" alt="Youth Ministry" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -807,7 +808,7 @@
     </section>
 
     <!-- ═══════════════ READY TO SERVE CTA SECTION ═══════════════ -->
-    <section class="py-16 sm:py-24 bg-navy text-white relative border-t border-white/10 overflow-hidden">
+    <section data-reveal class="py-16 sm:py-24 bg-navy text-white relative border-t border-white/10 overflow-hidden">
       <div class="max-w-[1280px] mx-auto px-6 md:px-12 text-center relative z-10">
         
         <span class="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/15 font-sora text-xs font-bold text-gold uppercase tracking-wider mb-4">
@@ -835,7 +836,7 @@
   </main>
 
   <!-- ═══════════════ EXECUTIVE MODAL SYSTEM ═══════════════ -->
-  <div id="exec-modal" class="fixed inset-0 z-[2000] bg-navy/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeExecModal()">
+  <div id="exec-modal" role="dialog" aria-modal="true" aria-labelledby="modal-dept-title" inert class="fixed inset-0 z-[2000] bg-navy/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeExecModal()">
     <div id="exec-modal-card" class="bg-surface border border-borderSubtle/80 rounded-3xl shadow-2xl max-w-3xl w-full p-6 sm:p-8 transform scale-95 transition-transform duration-300 relative overflow-hidden">
       
       <!-- Modal Header -->
@@ -869,7 +870,7 @@
   <footer class="bg-navy text-white pt-20 pb-10 border-t border-gold/30 mt-auto" role="contentinfo">
     <div class="max-w-[1400px] mx-auto px-6 md:px-12">
       
-      <!-- Top Grid: 4 Columns -->
+      <!-- Church information -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
         
         <!-- Col 1: Logo & Church Info -->
@@ -989,6 +990,7 @@
   </button>
 
   <script src="js/navbar.js"></script>
+  <script src="js/reveal.js" defer></script>
   <script src="js/departments.js"></script>
 </body>
 </html>

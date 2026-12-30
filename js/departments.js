@@ -187,6 +187,8 @@ const deptExecData = {
   }
 };
 
+let departmentTrigger;
+
 function openExecModal(deptKey) {
   const data = deptExecData[deptKey];
   if (!data) return;
@@ -199,14 +201,14 @@ function openExecModal(deptKey) {
     ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[65vh] overflow-y-auto pr-1'
     : 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-h-[65vh] overflow-y-auto pr-1';
   container.innerHTML = data.executives.map(exec => `
-    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-navy border border-borderSubtle/60 hover:border-gold/60 shadow-md transition-all group">
+    <div class="relative flex items-center gap-3 sm:block sm:aspect-[3/4] sm:rounded-2xl sm:overflow-hidden sm:bg-navy sm:shadow-md group">
       ${exec.photo
-        ? `<img src="${exec.photo}" alt="${exec.name}" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105">`
-        : `<div class="w-full h-full flex items-center justify-center bg-navy text-gold font-sora text-4xl font-extrabold pb-12">${exec.initials || 'HF'}</div>`
+        ? `<img src="${exec.photo}" alt="${exec.name}" class="w-16 h-16 shrink-0 rounded-lg sm:rounded-none sm:w-full sm:h-full object-cover object-top transition-transform duration-300 sm:group-hover:scale-105">`
+        : `<div class="w-16 h-16 shrink-0 rounded-lg sm:w-full sm:h-full flex items-center justify-center bg-navy text-gold font-sora text-xl sm:text-4xl font-extrabold sm:pb-12">${exec.initials || 'HF'}</div>`
       }
-      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent pt-16 pb-4 px-4">
-        <h4 class="font-sora text-base font-bold text-white leading-snug">${exec.name}</h4>
-        <p class="font-inter text-xs text-gold font-semibold uppercase tracking-wide mt-0.5">${exec.role}</p>
+      <div class="min-w-0 sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-gradient-to-t from-navy/95 via-navy/60 to-transparent sm:pt-16 sm:pb-4 sm:px-4">
+        <h4 class="font-sora text-sm sm:text-base font-bold text-navy sm:text-white leading-snug break-words">${exec.name}</h4>
+        <p class="font-inter text-xs text-muted sm:text-gold font-semibold uppercase tracking-wide mt-0.5 break-words">${exec.role}</p>
       </div>
     </div>
   `).join('');
@@ -214,10 +216,16 @@ function openExecModal(deptKey) {
   const modal = document.getElementById('exec-modal');
   const card = document.getElementById('exec-modal-card');
   if (modal && card) {
+    departmentTrigger = document.activeElement;
+    modal.inert = false;
+    document.body.style.overflow = 'hidden';
+    card.scrollTop = 0;
+    container.scrollTop = 0;
     modal.classList.remove('opacity-0', 'pointer-events-none');
     modal.classList.add('opacity-100');
     card.classList.remove('scale-95');
     card.classList.add('scale-100');
+    card.querySelector('button').focus({preventScroll:true});
   }
 }
 
@@ -225,9 +233,16 @@ function closeExecModal() {
   const modal = document.getElementById('exec-modal');
   const card = document.getElementById('exec-modal-card');
   if (modal && card) {
+    modal.inert = true;
+    document.body.style.overflow = '';
+    departmentTrigger?.focus({preventScroll:true});
     modal.classList.remove('opacity-100');
     modal.classList.add('opacity-0', 'pointer-events-none');
     card.classList.remove('scale-100');
     card.classList.add('scale-95');
   }
 }
+
+document.getElementById('exec-modal').addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeExecModal();
+});

@@ -28,7 +28,7 @@
 
 ### 5. Events & Live Stream (`events.html`)
 - **Live Sunday Countdown**: Real-time automated countdown timer to the next Sunday 8:30 AM Service (`js/events.js`).
-- **YouTube Embedded Stream**: Direct video player for live services and previous recorded sermons.
+- **Watch Us Live** checks the church’s YouTube channel every minute while the Events tab is visible. The card, embedded player and copy link follow the active public broadcast or the latest replay. The homepage Watch Live button opens the channel’s live URL directly.
 - **Upcoming Events Calendar**: Details on upcoming church conferences, revivals, and community outreach.
 
 ### 6. Online Giving (`give.html`)
@@ -55,7 +55,7 @@ TWAG/
 ├── index.html             # Main Homepage
 ├── package.json           # Project metadata
 ├── tailwind.config.js     # Root Tailwind CSS configuration
-├── vercel.json            # Vercel static deployment configuration
+├── vercel.json            # Vercel deployment configuration
 │
 ├── js/                    # Modular JavaScript files
 │   ├── about.js           # Service times accordion logic
@@ -86,13 +86,15 @@ TWAG/
 - **Styling**: Tailwind CSS (v3 via CDN + custom configuration)
 - **Typography**: Google Fonts (*Cinzel*, *Sora*, *Inter*)
 - **Icons**: FontAwesome v6 (Free)
-- **Deployment**: Vercel Static Hosting
+- **Deployment**: Vercel with a Node.js function at `/api/live`
 
 ---
 
 ## Running Locally
 
-Because this project is a pure static web application, no complex installation or node server build steps are required.
+Run `vercel dev` from the project root to include `api/live.mjs`. The function reads the public YouTube live page and caches the result for 45 seconds on Vercel. If YouTube blocks the request or changes the page format, the card keeps a replay available. Check the endpoint with `node --test tests/live.test.mjs`.
+
+The static previews below show the fallback replay. The direct YouTube links work in both modes.
 
 ### Method 1: VS Code Live Server
 1. Open the project folder in **Visual Studio Code**.

@@ -137,38 +137,27 @@
     }
 
     .service-clock {
-      --gap: clamp(0.875rem, 4vw, 2.75rem);
+      --gap: clamp(.85rem, 4.5vw, 2.75rem);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--gap);
       max-width: 47rem;
       text-transform: uppercase;
-      font-size: clamp(0.56rem, 1.65vw, 0.75rem);
+      font-size: clamp(.56rem, 1.65vw, .75rem);
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: .1em;
     }
 
     .service-digit {
       position: relative;
       display: grid;
-      place-items: center;
-      aspect-ratio: 1.08;
-      margin-bottom: 0.9rem;
-      border-radius: clamp(0.5rem, 1.7vw, 1rem);
-      background: linear-gradient(#222238, #131327 50%, #080817 50%, #111126);
-      box-shadow: 0 3px 0 #01000f, 0 10px 18px -10px rgb(1 0 15 / 45%);
-      color: white;
-      font: 700 clamp(1.5rem, 9vw, 4.875rem)/1 'Sora', sans-serif;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2px, .8vw, 8px);
+      margin-bottom: .9rem;
+      font: 600 clamp(1.35rem, 7.6vw, 4.125rem)/1 'Sora', sans-serif;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.04em;
-    }
-
-    .service-digit::after {
-      content: "";
-      position: absolute;
-      inset: 50% 0 auto;
-      height: 1px;
-      background: rgb(1 0 15 / 40%);
+      letter-spacing: normal;
+      color: white;
     }
 
     .service-clock > div + div .service-digit::before {
@@ -176,14 +165,131 @@
       position: absolute;
       left: calc(var(--gap) / -2);
       top: 50%;
-      width: 0.14em;
+      width: .14em;
       aspect-ratio: 1;
       border-radius: 50%;
       transform: translate(-50%, -50%);
-      box-shadow: 0 -0.17em #fccf1c, 0 0.17em #fccf1c;
+      box-shadow: 0 -.2em #fccf1c, 0 .2em #fccf1c;
+    }
+
+    .flip-card {
+      --radius: clamp(4px, 1vw, 9px);
+      position: relative;
+      aspect-ratio: 17 / 24;
+      perspective: 5em;
+      overflow: clip;
+      border-radius: var(--radius);
+      background: linear-gradient(#202036, #141427 50%, #09091b 50%, #141429);
+      box-shadow: 0 2px #01000f, 0 9px 15px -9px rgb(1 0 15 / 45%);
+    }
+
+    .flip-card::before, .flip-half::before {
+      content: attr(data-digit);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .flip-card::after {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto;
+      height: 1px;
+      background: rgb(1 0 15 / 55%);
+      z-index: 2;
+    }
+
+    /* Each half clips a full-height number at the centre hinge. */
+    .flip-half {
+      position: absolute;
+      inset: 50% 0 0;
+      overflow: hidden;
+      background: linear-gradient(#09091b, #141429);
+      border-radius: 0 0 var(--radius) var(--radius);
+      transform-origin: top;
+      backface-visibility: hidden;
+    }
+    .flip-half::before { top: -100%; }
+    .flip-out {
+      inset: 0 0 50%;
+      background: linear-gradient(#202036, #141427);
+      border-radius: var(--radius) var(--radius) 0 0;
+      transform-origin: bottom;
+      animation: fold-away 300ms ease-in both;
+    }
+    .flip-out::before { top: 0; bottom: -100%; }
+    .flip-in { animation: fold-down 300ms ease-out 300ms both; }
+    @keyframes fold-away {
+      to { transform: rotateX(-90deg); filter: brightness(.55); }
+    }
+    @keyframes fold-down {
+      from { transform: rotateX(90deg); filter: brightness(.55); }
+      to { transform: rotateX(0); filter: brightness(1); }
     }
 
     html:has(#message-player[open]) { overflow: hidden; }
+
+    .service-replay {
+      position: relative;
+      container-type: inline-size;
+      overflow: hidden;
+      width: 100%;
+      max-width: 36rem;
+      background: #09091b;
+      color: white;
+      border-radius: 1.125rem;
+      box-shadow: 0 16px 36px -16px rgb(1 0 15 / 32%), 0 0 0 1px rgb(1 0 15 / 7%);
+    }
+    .service-replay .message-cover:focus-visible .replay-caption {
+      outline: 3px solid #fccf1c;
+      outline-offset: -4px;
+      border-radius: 1.125rem;
+    }
+    .replay-caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      padding: 0 1.5rem 1.375rem;
+      background: linear-gradient(transparent 49%, rgb(3 4 19 / 15%) 57%, rgb(3 4 19 / 78%) 73%, rgb(3 4 19 / 93%) 85%, rgb(3 4 19 / 97%));
+    }
+    .replay-caption h3 {
+      font-size: clamp(1rem, 3.8cqi, 1.5rem);
+      line-height: 1.25;
+      margin-block: .25rem;
+    }
+    .replay-caption p:last-child { font-size: .875rem; }
+    .replay-caption time::after { content: "·"; padding: 0 .65rem; }
+    @container (max-width: 540px) {
+      .replay-caption { padding: 0 1rem 1rem; }
+      .replay-caption p:first-child { display: none; }
+      .replay-caption h3 { font-size: 1.125rem; }
+      .replay-caption p:last-child { font-size: .75rem; line-height: 1.3; }
+    }
+    @container (max-width: 430px) {
+      .replay-caption { padding: 0 4cqi 3cqi; }
+      .replay-caption h3 { font-size: clamp(.875rem, 4.8cqi, 1.125rem); margin: 0 0 .125rem; }
+      .replay-caption p:last-child { flex-direction: column; }
+      .replay-caption time::after { content: none; }
+    }
+
+    @container (max-width: 325px) {
+      .service-replay svg { width: 2.5rem; }
+      .replay-caption p:last-child { line-height: 1.2; }
+    }
+
+    .broadcast-updated .replay-caption p:first-child { display: block; }
+    .broadcast-updated .replay-caption p:last-child { display: none; }
+    .broadcast-updated .replay-caption h3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      font-size: clamp(.875rem, 3.65cqi, 1.375rem);
+    }
 
     .event-row {
       display: grid;
@@ -233,6 +339,7 @@
     }
   </style>
 
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="font-sora font-normal bg-cream text-navy leading-relaxed min-h-screen flex flex-col justify-between pt-[64px] sm:pt-[76px] lg:pt-[84px] overflow-x-hidden">
 
@@ -241,7 +348,7 @@
     <div class="flex items-center justify-between h-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-12">
 
       <!-- Logo & Brand Name -->
-      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 z-[1001] no-underline shrink-0 max-w-[calc(100%-50px)] sm:max-w-none" aria-label="True Worshippers A/G â€” Home">
+      <a href="index.html" class="flex items-center gap-1.5 sm:gap-2 z-[1001] no-underline shrink-0 max-w-[calc(100%-50px)] sm:max-w-none" aria-label="True Worshippers A/G &ndash; Home">
         <img src="images/logos/twag-logo.png" alt="TWAG Logo" class="h-[32px] sm:h-[34px] lg:h-[36px] w-auto transition-transform duration-300 hover:scale-105 shrink-0">
         <div class="flex flex-col justify-center leading-[1.1] overflow-hidden">
           <span class="font-sora text-[9.5px] sm:text-[10.5px] lg:text-[11px] font-semibold text-navy/70 tracking-[0.3px] sm:tracking-[0.6px] uppercase truncate">Assemblies of God, Ghana</span>
@@ -249,8 +356,8 @@
         </div>
       </a>
 
-      <!-- Desktop Nav Links (Visible md:flex - 768px and up) -->
-      <div class="hidden md:flex items-center gap-1 lg:gap-2 xl:gap-3" id="navbar-links">
+      <!-- Desktop Nav Links (Visible at 1024px and up) -->
+      <div class="hidden lg:flex items-center gap-1 lg:gap-2 xl:gap-3" id="navbar-links">
         <a href="index.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="home">Home</a>
         <a href="about.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="about">About Us</a>
         <a href="events.html" class="navbar__link relative inline-flex items-center px-2.5 lg:px-3.5 xl:px-4 py-2 font-sora text-[12px] lg:text-[13px] xl:text-[14px] font-normal text-slate-600 tracking-[0.3px] whitespace-nowrap transition-colors duration-200 hover:text-navy" data-page="events">Events</a>
@@ -260,10 +367,10 @@
       </div>
 
       <!-- CTA Button -->
-      <a href="contact.html" class="hidden md:inline-flex items-center justify-center px-4 lg:px-6 py-2.5 ml-2 font-sora text-[11px] lg:text-[13px] font-semibold text-navy bg-gold rounded-none tracking-[0.5px] uppercase whitespace-nowrap transition-all duration-200 hover:bg-gold-secondary hover:-translate-y-[1px] active:translate-y-0">Contact Us</a>
+      <a href="contact.html" class="hidden lg:inline-flex items-center justify-center px-4 lg:px-6 py-2.5 ml-2 font-sora text-[11px] lg:text-[13px] font-semibold text-navy bg-gold rounded-none tracking-[0.5px] uppercase whitespace-nowrap transition-all duration-200 hover:bg-gold-secondary hover:-translate-y-[1px] active:translate-y-0">Contact Us</a>
 
-      <!-- Mobile Toggle (Visible on screens < md) -->
-      <button class="md:hidden flex flex-col justify-center items-center w-[36px] h-[36px] p-0 z-[1001] cursor-pointer bg-navy rounded-none navbar__toggle shrink-0" id="navbar-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <!-- Mobile Toggle (Visible below 1024px) -->
+      <button class="lg:hidden flex flex-col justify-center items-center w-[36px] h-[36px] p-0 z-[1001] cursor-pointer bg-navy rounded-none navbar__toggle shrink-0" id="navbar-toggle" aria-controls="navbar-mobile-menu" aria-label="Toggle menu" aria-expanded="false">
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white mb-[4px] transition-all duration-300"></span>
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white mb-[4px] transition-all duration-300"></span>
         <span class="navbar__toggle-bar block w-[18px] h-[2px] bg-white transition-all duration-300"></span>
@@ -275,7 +382,7 @@
   <div class="fixed inset-0 bg-navy/50 backdrop-blur-sm z-[999] opacity-0 transition-opacity duration-300 pointer-events-none navbar__mobile-overlay" id="navbar-mobile-overlay"></div>
 
   <!-- Mobile Drawer Menu (With Minimal Top-Right Close Button) -->
-  <nav class="fixed top-0 right-0 w-[min(340px,85vw)] h-screen bg-navy z-[1005] flex flex-col pt-[56px] sm:pt-[64px] px-[24px] sm:px-[32px] pb-[32px] translate-x-full transition-transform duration-300 overflow-y-auto navbar__mobile-menu" id="navbar-mobile-menu" aria-label="Mobile navigation">
+  <nav class="fixed top-0 right-0 w-[min(340px,85vw)] h-screen bg-navy z-[1005] flex flex-col pt-[56px] sm:pt-[64px] px-[24px] sm:px-[32px] pb-[32px] translate-x-full transition-transform duration-300 overflow-y-auto navbar__mobile-menu" id="navbar-mobile-menu" inert aria-label="Mobile navigation">
     <!-- Minimal Close Button -->
     <button class="absolute top-4 right-5 p-2 text-white/80 hover:text-gold transition-colors cursor-pointer" id="navbar-mobile-close" aria-label="Close menu">
       <i class="fa-solid fa-xmark text-[22px]"></i>
@@ -334,7 +441,7 @@
       </div>
 
       <div id="service-timer" role="timer" aria-label="Time until Sunday service" hidden>
-        <div class="service-clock mx-auto my-8 sm:my-10">
+        <div data-reveal class="service-clock mx-auto my-8 sm:my-10">
           <div>
             <div class="service-digit"><span id="cd-days">00</span></div>
             Days
@@ -361,48 +468,54 @@
         <a href="#watch-live" class="inline-flex items-center justify-center gap-3 px-6 py-3.5 bg-gold hover:bg-gold-secondary transition-colors w-full max-w-xs sm:w-auto">
           Watch Online
         </a>
-        <a id="service-calendar" hidden download="TWAG-Sunday-Service.ics" class="border border-navy px-6 py-3.5 hover:bg-navy hover:text-white transition-colors w-full max-w-xs sm:w-auto">
-          Add to Calendar
+        <a id="service-calendar" hidden target="_blank" rel="noopener noreferrer"
+           class="border border-navy px-6 py-3.5 hover:bg-navy hover:text-white transition-colors w-full max-w-xs sm:w-auto">
+          Add to Calendar<span class="sr-only"> with Google Calendar</span>
         </a>
       </div>
     </section>
 
     <!-- Sunday worship online -->
     <section id="watch-live" aria-labelledby="watch-heading" class="scroll-mt-24 py-12 sm:py-16 lg:py-20 bg-surface border-t border-borderSubtle/60 text-navy">
-      <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid lg:grid-cols-[1fr_1.4fr] items-center gap-9 lg:gap-14">
-        <div>
-          <h2 id="watch-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Watch Us Live</h2>
-          <p class="flex items-center gap-3 font-semibold mt-6 text-sm sm:text-base">
-            Sundays at 8:30 AM GMT
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 grid lg:grid-cols-[1fr_1.1fr] items-center gap-8 lg:gap-12 xl:gap-20">
+        <div class="max-w-xl lg:max-w-md">
+          <h2 id="watch-heading" class="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight">Watch Us Live</h2>
+          <p class="font-bold mt-4 sm:mt-5 text-base sm:text-lg">Sundays at 8:30 AM GMT</p>
+          <p class="mt-3 font-inter text-muted leading-relaxed max-w-md">
+            Join our church family on YouTube for Sunday worship. Missed a service? Watch the latest replay right here.
           </p>
-          <p class="mt-3 font-inter text-muted leading-relaxed max-w-lg">
-            Worship with us from wherever you are. Watch the latest Thanksgiving service with Rev. Elvis Kwadwo Sarpong, or <a class="underline underline-offset-4 hover:text-navy" href="https://www.youtube.com/@trueworshippersag/live" target="_blank" rel="noopener noreferrer">join our live channel</a> on Sunday.
-          </p>
-          <div class="mt-7 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-3 text-sm font-bold">
-            <a id="live-channel" href="https://www.youtube.com/live/-kCeyPD0PYc" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-3.5 bg-gold hover:bg-gold-secondary transition-colors">
-              <span>Latest stream<span class="sr-only sm:not-sr-only"> on YouTube</span></span>
-            </a>
-            <button type="button" id="copy-live" class="inline-flex items-center gap-2 py-3 hover:underline underline-offset-4">
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-bold">
+            <a id="watch-youtube" href="https://www.youtube.com/@trueworshippersag/live" target="_blank" rel="noopener noreferrer"
+               class="px-5 py-3.5 bg-gold hover:bg-gold-secondary transition-colors">Watch live on YouTube</a>
+            <button type="button" id="copy-live" class="py-3 hover:underline underline-offset-4" aria-label="Copy link to the Thanksgiving Service replay">
               <span aria-live="polite">Copy link</span>
             </button>
           </div>
         </div>
 
-        <a href="https://www.youtube.com/watch?v=-kCeyPD0PYc" class="message-cover group relative isolate overflow-hidden rounded-2xl aspect-video bg-navy text-white focus-visible:outline-offset-4">
-          <img src="images/hero/hero-congregation.jpg" alt="" loading="lazy"
-               class="absolute inset-0 w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105">
-          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/35 to-transparent"></div>
-          <div class="absolute inset-x-0 bottom-0 p-4 sm:p-7 flex items-center gap-4">
-            <span class="grid place-items-center w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-gold text-navy group-hover:bg-white transition-colors shrink-0">
-              <span class="sr-only">Play </span><i class="fa-solid fa-play ml-0.5" aria-hidden="true"></i>
-            </span>
-            <div>
-              <h3 class="text-sm min-[360px]:text-base sm:text-2xl font-bold">Thanksgiving Service</h3>
-              <time datetime="2026-12-27" class="font-inter text-sm">27 December 2026</time>
+        <article data-reveal class="service-replay" aria-labelledby="replay-title">
+          <a id="live-channel" href="https://www.youtube.com/watch?v=-kCeyPD0PYc" class="message-cover group relative block" aria-labelledby="replay-action replay-title">
+            <div class="relative aspect-[3/2] bg-navy">
+              <img src="https://i.ytimg.com/vi/-kCeyPD0PYc/maxresdefault.jpg" alt="" loading="lazy"
+                   width="1280" height="720" class="w-full h-full object-fill">
+              <span class="absolute inset-0 z-10 grid place-items-center">
+                <span id="replay-action" class="sr-only">Play</span>
+                <svg viewBox="0 0 68 48" aria-hidden="true" class="w-14 sm:w-[68px] drop-shadow-lg text-[#f00] motion-safe:transition-transform motion-safe:group-hover:scale-110">
+                  <rect width="68" height="48" rx="13" fill="currentColor"/>
+                  <path d="M28 14v20l17-10z" fill="white"/>
+                </svg>
+              </span>
             </div>
-          </div>
-        </a>
+            <div class="replay-caption" aria-live="polite" aria-atomic="true">
+              <p id="broadcast-status" class="text-gold text-[11px] font-bold tracking-[.14em] uppercase">Service replay</p>
+              <h3 id="replay-title" class="font-bold tracking-tight">Thanksgiving Service</h3>
+              <p class="font-inter text-white/90 flex flex-wrap">
+                <time datetime="2026-12-27">27 December 2026</time>
+                <span>Rev. Elvis Kwadwo Sarpong</span>
+              </p>
+            </div>
+          </a>
+        </article>
       </div>
     </section>
 
@@ -424,7 +537,7 @@
           </a>
         </div>
 
-        <div data-church-videos class="grid md:grid-cols-3 gap-x-6 gap-y-8"></div>
+        <div data-reveal data-church-videos class="grid md:grid-cols-3 gap-x-6 gap-y-8"></div>
       </div>
 
       <dialog id="message-player" aria-labelledby="message-title"
@@ -450,7 +563,7 @@
     <!-- Special events. The supplied dates do not specify a year. -->
     <section id="upcoming-events" aria-labelledby="events-heading" class="scroll-mt-24 py-12 sm:py-16 lg:py-20 bg-surface text-navy">
       <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-        <h2 id="events-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Upcoming Events</h2>
+        <h2 data-reveal id="events-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Upcoming Events</h2>
         <p class="mt-3 mb-8 font-inter text-sm sm:text-base text-muted">
           All times are in GMT. Please confirm dates with the church before travelling.
         </p>
@@ -466,9 +579,9 @@
                 <span>Main Sanctuary</span>
               </div>
             </div>
-            <a href="https://wa.me/233593037700?text=Hello%2C%20could%20you%20please%20confirm%20the%20date%2C%20time%20and%20venue%20for%20the%20Youth%20Ministry%20Week%20Celebration%3F"
-               target="_blank" rel="noopener noreferrer" class="event-enquiry" aria-label="Ask about the Youth Ministry Week Celebration on WhatsApp">
-              Ask on WhatsApp
+            <a href="https://wa.me/233593037700" target="_blank" rel="noopener noreferrer"
+               class="event-enquiry" aria-label="Enquire about the Youth Ministry Week Celebration on WhatsApp">
+              Enquire
             </a>
           </li>
           <li class="event-row">
@@ -482,9 +595,9 @@
                 <span>Main Sanctuary</span>
               </div>
             </div>
-            <a href="https://wa.me/233593037700?text=Hello%2C%20could%20you%20please%20confirm%20the%20date%2C%20time%20and%20venue%20for%20the%20Church%20Anniversary%20%26%20Communion%20Service%3F"
-               target="_blank" rel="noopener noreferrer" class="event-enquiry" aria-label="Ask about the Church Anniversary &amp; Communion Service on WhatsApp">
-              Ask on WhatsApp
+            <a href="https://wa.me/233593037700" target="_blank" rel="noopener noreferrer"
+               class="event-enquiry" aria-label="Enquire about the Church Anniversary &amp; Communion Service on WhatsApp">
+              Enquire
             </a>
           </li>
           <li class="event-row">
@@ -498,9 +611,9 @@
                 <span>Main Sanctuary</span>
               </div>
             </div>
-            <a href="https://wa.me/233593037700?text=Hello%2C%20could%20you%20please%20confirm%20the%20date%2C%20time%20and%20venue%20for%20the%20Annual%20Revival%20%26%20Thanksgiving%20Service%3F"
-               target="_blank" rel="noopener noreferrer" class="event-enquiry" aria-label="Ask about the Annual Revival &amp; Thanksgiving Service on WhatsApp">
-              Ask on WhatsApp
+            <a href="https://wa.me/233593037700" target="_blank" rel="noopener noreferrer"
+               class="event-enquiry" aria-label="Enquire about the Annual Revival &amp; Thanksgiving Service on WhatsApp">
+              Enquire
             </a>
           </li>
           <li class="event-row">
@@ -514,9 +627,9 @@
                 <span>Accra, Ghana</span>
               </div>
             </div>
-            <a href="https://wa.me/233593037700?text=Hello%2C%20could%20you%20please%20confirm%20the%20date%2C%20time%20and%20venue%20for%20the%20Assemblies%20of%20God%20National%20Convention%3F"
-               target="_blank" rel="noopener noreferrer" class="event-enquiry" aria-label="Ask about the Assemblies of God National Convention on WhatsApp">
-              Ask on WhatsApp
+            <a href="https://wa.me/233593037700" target="_blank" rel="noopener noreferrer"
+               class="event-enquiry" aria-label="Enquire about the Assemblies of God National Convention on WhatsApp">
+              Enquire
             </a>
           </li>
         </ul>
@@ -537,7 +650,7 @@
         </div>
 
         <!-- 4 Grid Schedule Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+        <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
           
           <div class="bg-surface p-6 rounded-2xl border border-borderSubtle/60 shadow-sm flex flex-col justify-between">
             <div>
@@ -588,12 +701,12 @@
   <footer class="bg-navy text-white pt-20 pb-10 border-t border-gold/30 mt-auto" role="contentinfo">
     <div class="max-w-[1400px] mx-auto px-6 md:px-12">
       
-      <!-- Top Grid: 4 Columns -->
+      <!-- Church information -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
         
         <!-- Col 1: Logo & Church Info (lg:col-span-4) -->
         <div class="lg:col-span-4 flex flex-col">
-          <a href="index.html" class="flex items-center gap-0 mb-6 no-underline max-w-full" aria-label="True Worshippers A/G â€” Home">
+          <a href="index.html" class="flex items-center gap-0 mb-6 no-underline max-w-full" aria-label="True Worshippers A/G &ndash; Home">
             <img src="images/logos/twag-logo.png" alt="TWAG Logo" class="h-8 sm:h-10 lg:h-12 w-auto shrink-0">
             <div class="flex flex-col justify-center leading-tight min-w-0">
               <span class="font-sora text-[9px] sm:text-xs font-semibold text-gold tracking-normal uppercase truncate">Assemblies of God, Ghana</span>
@@ -644,17 +757,17 @@
           <div class="space-y-4 font-inter text-sm text-white/80">
             <div>
               <strong class="block text-white font-sora text-xs uppercase tracking-wider mb-0.5">Sunday Worship</strong>
-              <span>8:30 AM â€” 12:00 PM</span>
+              <span>8:30 AM &ndash; 12:00 PM</span>
             </div>
 
             <div>
               <strong class="block text-white font-sora text-xs uppercase tracking-wider mb-0.5">Tuesday Bible Studies</strong>
-              <span>6:00 PM â€” 7:00 PM</span>
+              <span>6:00 PM &ndash; 7:00 PM</span>
             </div>
 
             <div>
               <strong class="block text-white font-sora text-xs uppercase tracking-wider mb-0.5">Wednesday Miracle Service</strong>
-              <span>9:00 AM â€” 12:00 PM</span>
+              <span>9:00 AM &ndash; 12:00 PM</span>
             </div>
           </div>
         </div>
@@ -685,11 +798,11 @@
 
       <!-- Bottom Bar: Copyright -->
       <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 font-inter text-xs text-white/60">
-        <p>Â© 2026 True Worshippers A/G, Old Tafo-Abono. All Rights Reserved.</p>
+        <p>&copy; 2026 True Worshippers A/G, Old Tafo-Abono. All Rights Reserved.</p>
         
         <div class="flex items-center gap-6">
           <a href="#" class="hover:text-gold transition-colors">Privacy Policy</a>
-          <span>â€¢</span>
+          <span>&bull;</span>
           <a href="#" class="hover:text-gold transition-colors">Terms of Use</a>
         </div>
       </div>
@@ -708,6 +821,7 @@
   </button>
 
   <script src="js/navbar.js"></script>
+  <script src="js/reveal.js" defer></script>
   <script src="js/church-videos.js"></script>
   <script src="js/events.js"></script>
 </body>
