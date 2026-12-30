@@ -1,230 +1,105 @@
-/**
- * give.js — True Worshippers A/G
- * Handles: Giving calculator, preset amount buttons, payment modals, clipboard copy & toast system
- */
+// The account cards are the source for both the clipboard and the preview.
+const form = document.getElementById('giving-form');
+const amount = document.getElementById('custom-amount');
+const presets = [...form.querySelectorAll('.preset-btn')];
+const dialog = document.getElementById('giving-modal');
+const currency = new Intl.NumberFormat('en-GH', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
 
-// Copy to Clipboard Utility
-function copyToClipboard(text, btnId) {
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(() => {
-      showCopySuccess(btnId, text);
-    }).catch(err => {
-      fallbackCopyText(text, btnId);
-    });
-  } else {
-    fallbackCopyText(text, btnId);
-  }
+function selectNumber(element) {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
 }
 
-function fallbackCopyText(text, btnId) {
-  const textArea = document.createElement("textarea");
-  textArea.value = text;
-  textArea.style.position = "fixed";
-  textArea.style.opacity = "0";
-  document.body.appendChild(textArea);
-  textArea.focus();
-  textArea.select();
-  try {
-    document.execCommand('copy');
-    showCopySuccess(btnId, text);
-  } catch (err) {
-    showToast("Unable to copy to clipboard", "error");
-  }
-  document.body.removeChild(textArea);
-}
+document.querySelectorAll('[data-copy]').forEach(button => {
+  const target = document.getElementById(button.dataset.copy);
+  const icon = button.querySelector('i');
+  const label = button.querySelector('span');
+  const originalLabel = label.textContent;
+  const status = button.closest('section, dialog').querySelector('[role="status"]');
+  let timer;
 
-function showCopySuccess(btnId, text) {
-  const btn = document.getElementById(btnId);
-  if (btn) {
-    const originalHTML = btn.innerHTML;
-    btn.innerHTML = `<i class="fa-solid fa-check text-xs"></i><span>Copied</span>`;
-    btn.classList.add('bg-white', 'text-navy');
-    btn.classList.remove('bg-gold');
-
-    setTimeout(() => {
-      btn.innerHTML = originalHTML;
-      btn.classList.remove('bg-white', 'text-navy');
-      btn.classList.add('bg-gold');
-    }, 1800);
-  }
-}
-
-// Toast Notification System
-function showToast(message, type = "success") {
-  const container = document.getElementById('toast-container');
-  if (!container) return;
-
-  const toast = document.createElement('div');
-  toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-none text-xs font-sora font-semibold shadow-lg transition-opacity duration-200 opacity-0 ${
-    type === "success" 
-      ? "bg-navy text-white border border-white/20" 
-      : "bg-red-900 text-white"
-  }`;
-
-  toast.innerHTML = `
-    <i class="${type === 'success' ? 'fa-solid fa-check text-gold' : 'fa-solid fa-circle-exclamation text-red-300'} text-sm"></i>
-    <span>${message}</span>
-  `;
-
-  container.appendChild(toast);
-
-  requestAnimationFrame(() => {
-    toast.classList.remove('opacity-0');
-  });
-
-  setTimeout(() => {
-    toast.classList.add('opacity-0');
-    setTimeout(() => toast.remove(), 200);
-  }, 3000);
-}
-
-// Amount Preset Pill Button Handler
-function selectPresetAmount(amount, element) {
-  const presetBtns = document.querySelectorAll('.preset-btn');
-  presetBtns.forEach(btn => {
-    btn.classList.remove('bg-navy', 'text-gold', 'border-navy', 'shadow-md', 'scale-105');
-    btn.classList.add('bg-white', 'text-navy', 'border-navy/20');
-  });
-
-  if (element) {
-    element.classList.remove('bg-white', 'text-navy', 'border-navy/20');
-    element.classList.add('bg-navy', 'text-gold', 'border-navy', 'shadow-md', 'scale-105');
+  function resetCopy() {
+    clearTimeout(timer);
+    label.textContent = originalLabel;
+    if (icon) icon.className = 'fa-regular fa-copy';
+    status.textContent = '';
+    status.classList.add('sr-only');
   }
 
-  const customInput = document.getElementById('custom-amount');
-  if (customInput) {
-    if (amount === 'other') {
-      customInput.value = '';
-      customInput.focus();
-    } else {
-      customInput.value = amount;
+  if (dialog.contains(button)) dialog.addEventListener('close', resetCopy);
+  button.addEventListener('click', async () => {
+    resetCopy();
+    const digits = target.textContent.replace(/\s/g, '');
+    try {
+      await navigator.clipboard.writeText(digits);
+    } catch {
+      selectNumber(target);
+      status.textContent = 'Copy unavailable. Copy the highlighted number manually.';
+      status.classList.remove('sr-only');
+      return;
     }
-  }
-}
-
-function handleCustomAmountInput(input) {
-  const presetBtns = document.querySelectorAll('.preset-btn');
-  
-  let matchedPreset = false;
-  presetBtns.forEach(btn => {
-    const text = btn.innerText.replace('GH₵', '').trim();
-    if (text === input.value) {
-      btn.classList.remove('bg-white', 'text-navy', 'border-navy/20');
-      btn.classList.add('bg-navy', 'text-gold', 'border-navy', 'shadow-md', 'scale-105');
-      matchedPreset = true;
-    } else if (text !== 'Other') {
-      btn.classList.remove('bg-navy', 'text-gold', 'border-navy', 'shadow-md', 'scale-105');
-      btn.classList.add('bg-white', 'text-navy', 'border-navy/20');
-    }
+    label.textContent = 'Copied';
+    if (icon) icon.className = 'fa-solid fa-check';
+    status.textContent = 'Number copied.';
+    timer = setTimeout(resetCopy, 2000);
   });
+});
 
-  if (!matchedPreset && input.value !== '') {
-    const otherBtn = presetBtns[presetBtns.length - 1];
-    if (otherBtn) {
-      otherBtn.classList.remove('bg-white', 'text-navy', 'border-navy/20');
-      otherBtn.classList.add('bg-navy', 'text-gold', 'border-navy', 'shadow-md', 'scale-105');
-    }
-  }
-}
-
-// Modal Control
-function handleGivingSubmit(e) {
-  e.preventDefault();
-  const amount = document.getElementById('custom-amount').value;
-  const category = document.getElementById('giving-category').value;
-  const name = document.getElementById('full-name').value;
-  const email = document.getElementById('email-address').value;
-
-  if (!amount || amount <= 0) {
-    showToast("Please enter a valid contribution amount.", "error");
-    return;
-  }
-  if (!category) {
-    showToast("Please select a giving category.", "error");
-    return;
-  }
-
-  // Populate Modal
-  document.getElementById('modal-summary-amount').textContent = `GH₵${parseFloat(amount).toFixed(2)}`;
-  document.getElementById('modal-summary-category').textContent = category;
-  document.getElementById('modal-summary-name').textContent = name;
-  document.getElementById('modal-summary-email').textContent = email;
-
-  document.getElementById('modal-instruction-amount').textContent = `GH₵${parseFloat(amount).toFixed(2)}`;
-  document.getElementById('modal-instruction-ref').textContent = category;
-
-  openGivingModal();
-}
-
-function openGivingModal() {
-  const modal = document.getElementById('giving-modal');
-  if (modal) {
-    modal.classList.remove('hidden');
-    requestAnimationFrame(() => {
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-    });
-    document.body.style.overflow = 'hidden';
-  }
-}
-
-function closeGivingModal() {
-  const modal = document.getElementById('giving-modal');
-  if (modal) {
-    modal.classList.add('opacity-0', 'pointer-events-none');
-
-    setTimeout(() => {
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }, 200);
-  }
-}
-
-function completeGivingSimulation() {
-  closeGivingModal();
-  showToast("God bless you! Your giving instruction has been recorded.", "success");
-  const form = document.getElementById('giving-form');
-  if (form) form.reset();
-
-  // Reset preset buttons
-  document.querySelectorAll('.preset-btn').forEach(btn => {
-    btn.classList.remove('bg-navy', 'text-gold', 'border-navy', 'shadow-md', 'scale-105');
-    btn.classList.add('bg-white', 'text-navy', 'border-navy/20');
+function syncPresets() {
+  const selected = presets.find(button => Number(button.value) === amount.valueAsNumber);
+  presets.forEach(button => {
+    button.setAttribute('aria-pressed', String(selected ? selected === button : button.value === 'other'));
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const defaultPill = document.querySelectorAll('.preset-btn')[1]; // GH₵100
-  if (defaultPill) {
-    selectPresetAmount(100, defaultPill);
-  }
+presets.forEach(button => button.addEventListener('click', () => {
+  const custom = button.value === 'other';
+  amount.value = custom ? '' : button.value;
+  syncPresets();
+  if (custom) amount.focus();
+}));
+amount.addEventListener('input', syncPresets);
+window.addEventListener('pageshow', syncPresets);
 
-  // FAQ Accordion Interactivity
-  const faqItems = document.querySelectorAll('.faq-accordion-item');
-  faqItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      const isExpanded = item.classList.contains('faq-accordion--open');
+// Reveal an invalid optional field even when the details have been collapsed.
+form.addEventListener('invalid', event => {
+  const group = event.target.closest('details');
+  if (group) group.open = true;
+}, true);
 
-      faqItems.forEach(i => {
-        i.classList.remove('faq-accordion--open', 'ring-2', 'ring-gold/60', 'border-gold/50');
-        const icon = i.querySelector('.faq-accordion-icon');
-        if (icon) {
-          icon.classList.remove('fa-xmark');
-          icon.classList.add('fa-plus');
-        }
-        const body = i.querySelector('.faq-accordion-body');
-        if (body) body.classList.add('hidden');
-      });
+function showField(id, value) {
+  const field = document.getElementById(id);
+  field.textContent = value;
+  if (field.tagName === 'DD') field.parentElement.hidden = !value;
+}
 
-      if (!isExpanded) {
-        item.classList.add('faq-accordion--open', 'ring-2', 'ring-gold/60', 'border-gold/50');
-        const icon = item.querySelector('.faq-accordion-icon');
-        if (icon) {
-          icon.classList.remove('fa-plus');
-          icon.classList.add('fa-xmark');
-        }
-        const body = item.querySelector('.faq-accordion-body');
-        if (body) body.classList.remove('hidden');
-      }
-    });
-  });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const method = form.elements.method.value;
+  const card = document.getElementById(method);
+  const isMomo = method === 'momo';
+  showField('modal-summary-amount', 'GH₵' + currency.format(amount.valueAsNumber));
+  showField('summary-method', card.querySelector('h3').textContent);
+  showField('summary-recipient', card.querySelector('.recipient').textContent);
+  showField('summary-detail-label', isMomo ? 'Network' : 'Branch');
+  showField('summary-detail', card.querySelector('.provider-info').textContent);
+  showField('summary-number-label', isMomo ? 'MoMo number' : 'Account number');
+  showField('summary-number', card.querySelector('.account-number').textContent);
+  showField('modal-summary-category', document.getElementById('giving-category').value);
+  showField('modal-summary-name', document.getElementById('full-name').value.trim());
+  showField('modal-summary-email', document.getElementById('email-address').value.trim());
+  showField('summary-instructions', isMomo
+    ? 'Open MTN MoMo and enter the number, amount and reference above. Check the recipient before confirming. No money has been sent yet.'
+    : 'Choose Ecobank Ghana in your banking app. Enter the account number, amount and reference above. Check the recipient before confirming. No money has been sent yet.');
+  dialog.showModal();
+});
+
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
 });

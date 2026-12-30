@@ -92,7 +92,7 @@
       "jobTitle": "Lead Pastor"
     },
     "sameAs": [
-      "https://open.spotify.com/show/twag-devotions",
+      "https://open.spotify.com/show/3cEdLsPHPlxhlkJrFRdOc8",
       "https://youtube.com/@trueworshippersag",
       "https://facebook.com/trueworshippersag"
     ]
@@ -172,6 +172,15 @@
     .hero__title { animation: heroFadeUp 0.8s ease-out 0.5s forwards; }
     .hero__subtitle { animation: heroFadeUp 0.8s ease-out 0.7s forwards; }
     .hero__actions { animation: heroFadeUp 0.8s ease-out 0.9s forwards; }
+
+    /* Keep the shading behind the board captions as their text wraps. */
+    .board-caption::before {
+      content: "";
+      position: absolute;
+      inset: -5rem 0 0;
+      z-index: -1;
+      background: linear-gradient(transparent, rgb(1 0 15 / 68%) 6.5rem, #01000f);
+    }
   </style>
 
 </head>
@@ -351,7 +360,6 @@
 
             <!-- Quote Block -->
             <div class="relative p-5 rounded-2xl bg-surface border border-borderSubtle/60 shadow-sm">
-              <i class="fa-solid fa-quote-left text-2xl text-gold/50 mb-2 block"></i>
               <p class="font-inter text-navy/85 text-sm md:text-base leading-relaxed italic">
                 "Whether you are looking for a spiritual home, visiting Old Tafo-Abono for the first time, or searching for a community rooted in prayer and God's Word, we welcome you with open arms. Here at True Worshippers A/G, we believe every life can be transformed through genuine worship and authentic fellowship."
               </p>
@@ -385,7 +393,6 @@
           <div class="flex items-center gap-4 flex-wrap">
             <a href="about.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 font-sora text-xs font-semibold text-navy bg-gold rounded-none shadow-md hover:bg-gold-secondary hover:-translate-y-0.5 transition-all">
               <span>Learn More About Us</span>
-              <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
           </div>
 
@@ -426,13 +433,13 @@
 
         <!-- Card 1: Pastor Georgina Mensah -->
         <div class="snap-center sm:snap-start flex-none w-[calc(100vw-48px)] sm:w-[360px] max-w-[400px] sm:max-w-none h-[400px] sm:h-[460px] rounded-2xl overflow-hidden relative group shadow-xl bg-navy transition-transform duration-300">
-          <img 
-            src="images/leadership/pastor-georgina-mensah.jpg" 
-            alt="Pastor Georgina Mensah" 
-            class="w-full h-full object-cover object-top transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
+          <img
+            src="images/leadership/board/pastor-georgina-mensah.webp"
+            alt="Pastor Georgina Mensah"
+            width="960" height="1200" loading="lazy" decoding="async"
+            class="w-full h-full object-cover object-top origin-top transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
           >
-          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95"></div>
-          <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
+          <div class="board-caption absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
             <span class="font-sora text-[11px] font-bold text-gold uppercase tracking-wider mb-0">Pastoral Leadership</span>
             <h3 class="font-sora text-xl sm:text-2xl font-bold text-white mb-0.5">Pastor Georgina Mensah</h3>
             <p class="font-inter text-xs sm:text-sm text-white/80 font-medium mb-2">Associate Pastor</p>
@@ -442,13 +449,13 @@
 
         <!-- Card 2: Deacon Kingsley Sarfo -->
         <div class="snap-center sm:snap-start flex-none w-[calc(100vw-48px)] sm:w-[360px] max-w-[400px] sm:max-w-none h-[400px] sm:h-[460px] rounded-2xl overflow-hidden relative group shadow-xl bg-navy transition-transform duration-300">
-          <img 
-            src="images/leadership/deacon-kingsley-sarfo.jpg" 
-            alt="Deacon Kingsley Sarfo" 
-            class="w-full h-full object-cover object-center transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
+          <img
+            src="images/leadership/board/deacon-kingsley-sarfo.webp"
+            alt="Deacon Kingsley Sarfo"
+            width="960" height="1200" loading="lazy" decoding="async"
+            class="w-full h-full object-cover object-top origin-top transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
           >
-          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95"></div>
-          <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
+          <div class="board-caption absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
             <span class="font-sora text-[11px] font-bold text-gold uppercase tracking-wider mb-0">Diaconate Board</span>
             <h3 class="font-sora text-xl sm:text-2xl font-bold text-white mb-0.5">Deacon Kingsley Sarfo</h3>
             <p class="font-inter text-xs sm:text-sm text-white/80 font-medium mb-2">Lead Deacon</p>
@@ -458,13 +465,13 @@
 
         <!-- Card 3: Deacon Moses Yeboah -->
         <div class="snap-center sm:snap-start flex-none w-[calc(100vw-48px)] sm:w-[360px] max-w-[400px] sm:max-w-none h-[400px] sm:h-[460px] rounded-2xl overflow-hidden relative group shadow-xl bg-navy transition-transform duration-300">
-          <img 
-            src="images/leadership/deacon-moses-yeboah.jpg" 
-            alt="Deacon Moses Yeboah" 
-            class="w-full h-full object-cover object-center transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
+          <img
+            src="images/leadership/board/deacon-moses-yeboah.webp"
+            alt="Deacon Moses Yeboah"
+            width="960" height="1200" loading="lazy" decoding="async"
+            class="w-full h-full object-cover object-top origin-top transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
           >
-          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95"></div>
-          <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
+          <div class="board-caption absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
             <span class="font-sora text-[11px] font-bold text-gold uppercase tracking-wider mb-0">Finance Board</span>
             <h3 class="font-sora text-xl sm:text-2xl font-bold text-white mb-0.5">Deacon Moses Yeboah</h3>
             <p class="font-inter text-xs sm:text-sm text-white/80 font-medium mb-2">Finance</p>
@@ -474,13 +481,13 @@
 
         <!-- Card 4: Deacon Jerry Kyei -->
         <div class="snap-center sm:snap-start flex-none w-[calc(100vw-48px)] sm:w-[360px] max-w-[400px] sm:max-w-none h-[400px] sm:h-[460px] rounded-2xl overflow-hidden relative group shadow-xl bg-navy transition-transform duration-300">
-          <img 
-            src="images/leadership/deacon-jerry-kyei.jpg" 
-            alt="Deacon Jerry Kyei" 
-            class="w-full h-full object-cover object-center transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
+          <img
+            src="images/leadership/board/deacon-jerry-kyei.webp"
+            alt="Deacon Jerry Kyei"
+            width="960" height="1200" loading="lazy" decoding="async"
+            class="w-full h-full object-cover object-top origin-top transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
           >
-          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95"></div>
-          <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
+          <div class="board-caption absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
             <span class="font-sora text-[11px] font-bold text-gold uppercase tracking-wider mb-0">Events & Operations</span>
             <h3 class="font-sora text-xl sm:text-2xl font-bold text-white mb-0.5">Deacon Jerry Kyei</h3>
             <p class="font-inter text-xs sm:text-sm text-white/80 font-medium mb-2">Organizer</p>
@@ -490,13 +497,13 @@
 
         <!-- Card 5: Deacon Emmanuel Fosu -->
         <div class="snap-center sm:snap-start flex-none w-[calc(100vw-48px)] sm:w-[360px] max-w-[400px] sm:max-w-none h-[400px] sm:h-[460px] rounded-2xl overflow-hidden relative group shadow-xl bg-navy transition-transform duration-300">
-          <img 
-            src="images/leadership/deacon-emmanuel-fosu.jpg" 
-            alt="Deacon Emmanuel Fosu" 
-            class="w-full h-full object-cover object-center transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
+          <img
+            src="images/leadership/board/deacon-emmanuel-fosu.webp"
+            alt="Deacon Emmanuel Fosu"
+            width="960" height="1200" loading="lazy" decoding="async"
+            class="w-full h-full object-cover object-top origin-top transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
           >
-          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95"></div>
-          <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
+          <div class="board-caption absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
             <span class="font-sora text-[11px] font-bold text-gold uppercase tracking-wider mb-0">Administration</span>
             <h3 class="font-sora text-xl sm:text-2xl font-bold text-white mb-0.5">Deacon Emmanuel Fosu</h3>
             <p class="font-inter text-xs sm:text-sm text-white/80 font-medium mb-2">Secretary</p>
@@ -506,13 +513,13 @@
 
         <!-- Card 6: Deacon Emmanuel Osei -->
         <div class="snap-center sm:snap-start flex-none w-[calc(100vw-48px)] sm:w-[360px] max-w-[400px] sm:max-w-none h-[400px] sm:h-[460px] rounded-2xl overflow-hidden relative group shadow-xl bg-navy transition-transform duration-300">
-          <img 
-            src="images/leadership/deacon-emmanuel-osei.jpg" 
-            alt="Deacon Emmanuel Osei" 
-            class="w-full h-full object-cover object-top transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
+          <img
+            src="images/leadership/board/deacon-emmanuel-osei.webp"
+            alt="Deacon Emmanuel Osei"
+            width="960" height="1200" loading="lazy" decoding="async"
+            class="w-full h-full object-cover object-top origin-top transform sm:group-hover:scale-105 transition-transform duration-700 ease-out"
           >
-          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95"></div>
-          <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
+          <div class="board-caption absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex flex-col justify-end z-10">
             <span class="font-sora text-[11px] font-bold text-gold uppercase tracking-wider mb-0">Youth Ministry</span>
             <h3 class="font-sora text-xl sm:text-2xl font-bold text-white mb-0.5">Deacon Emmanuel Osei</h3>
             <p class="font-inter text-xs sm:text-sm text-white/80 font-medium mb-2">Youth Pastor</p>
@@ -525,108 +532,48 @@
   </section>
 
   <!-- ═══════════════ 2026 CHURCH THEME SECTION ═══════════════ -->
-  <section class="py-20 md:py-28 bg-surface border-b border-borderSubtle/40 overflow-hidden" id="theme-2026">
-    <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        
-        <!-- Left Column: Theme Artwork Display -->
-        <div class="lg:col-span-6 relative group">
-          <!-- Main Theme Image Container -->
-          <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-borderSubtle/60 bg-navy">
-            <img 
-              src="images/hero/theme-of-the-year.jpg" 
-              alt="True Worshippers A/G 2026 Theme of the Year" 
-              class="w-full h-auto object-cover transform group-hover:scale-103 transition-transform duration-700 ease-out"
-            >
-            <!-- Soft Bottom Gradient Overlay -->
-            <div class="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent opacity-60"></div>
-          </div>
+  <section id="theme-2026" aria-labelledby="theme-heading" class="scroll-mt-20 text-white bg-navy py-14 md:py-20 lg:py-24"
+           style="background-image: radial-gradient(ellipse at 90% 42%, #500e44 0%, transparent 62%)">
+    <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-16 xl:gap-24 items-center">
+      <div>
+        <p class="flex items-center gap-3 uppercase text-gold text-xs sm:text-sm font-bold tracking-[.16em]">
+          <span class="border border-gold/60 py-1 px-2.5 tabular-nums tracking-wider">2026</span>
+          Theme of the Year
+        </p>
+        <h2 id="theme-heading" class="mt-6 font-extrabold text-[clamp(2.45rem,5.2vw,4.5rem)] leading-[1.06] tracking-[-.045em]">
+          The Faith of<br>Our Fathers
+        </h2>
+        <p class="mt-4 text-gold font-semibold text-lg sm:text-xl text-balance">For Authenticity &amp; Greater Exploits</p>
+        <p class="mt-5 max-w-lg text-white/80 font-inter text-base sm:text-lg leading-relaxed text-pretty">
+          Abraham trusted God enough to leave home. Paul and Silas sang in prison. This year, we’re asking how we can live out that same faith and pass it on to the next generation.
+        </p>
+        <div class="mt-6 flex items-center flex-wrap gap-x-5 gap-y-2 text-sm font-semibold" aria-label="Theme scriptures">
+          <a class="py-1 border-b border-white/40 hover:text-gold" href="https://www.biblegateway.com/passage/?search=Hebrews%2011&amp;version=KJV" target="_blank" rel="noopener noreferrer">Hebrews 11</a>
+          <a class="py-1 border-b border-white/40 hover:text-gold" href="https://www.biblegateway.com/passage/?search=Jude%201&amp;version=KJV" target="_blank" rel="noopener noreferrer">Jude 1</a>
+          <a class="py-1 border-b border-white/40 hover:text-gold" href="https://www.biblegateway.com/passage/?search=John%2014%3A12&amp;version=KJV" target="_blank" rel="noopener noreferrer">John 14:12</a>
         </div>
-
-        <!-- Right Column: Theme Details & Vision -->
-        <div class="lg:col-span-6 flex flex-col justify-center">
-          
-          <!-- Section Heading -->
-          <h2 class="font-sora text-3xl md:text-4xl lg:text-5xl font-bold text-navy leading-[1.2] mb-3">
-            The Faith of Our Fathers
-          </h2>
-          <p class="font-sora text-base sm:text-lg font-bold text-gold uppercase tracking-wider mb-4">
-            For Authenticity & Greater Exploits
-          </p>
-
-          <p class="font-inter text-muted text-base md:text-lg leading-relaxed mb-6">
-            As a church family at True Worshippers A/G, our 2026 theme guides our spiritual direction, weekly sermons, prayer meetings, and community outreach as we walk in authentic faith and accomplish greater exploits for Christ.
-          </p>
-
-          <!-- Feature Highlights -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            <div class="p-5 sm:p-6 rounded-2xl bg-cream/60 border border-borderSubtle/50 shadow-sm">
-              <h4 class="font-sora text-base sm:text-lg font-extrabold text-navy mb-1">Authentic Faith</h4>
-              <p class="font-inter text-xs sm:text-sm text-muted leading-relaxed">Anchored in uncompromised biblical truth and earnest prayer.</p>
-            </div>
-
-            <div class="p-5 sm:p-6 rounded-2xl bg-cream/60 border border-borderSubtle/50 shadow-sm">
-              <h4 class="font-sora text-base sm:text-lg font-extrabold text-navy mb-1">Greater Exploits</h4>
-              <p class="font-inter text-xs sm:text-sm text-muted leading-relaxed">Demonstrating God's power and expanding His kingdom.</p>
-            </div>
-          </div>
-
+        <div id="church-video" class="mt-8 flex flex-wrap gap-x-6 gap-y-3 items-center font-bold text-sm scroll-mt-24">
+          <a id="theme-play" href="images/hero/landing-2026.mp4" class="inline-flex items-center gap-3 bg-gold text-navy px-5 py-3.5 hover:bg-gold-secondary transition-colors">
+            Watch video
+          </a>
+          <a href="images/hero/theme-of-the-year.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-3 hover:text-gold transition-colors">
+            View poster
+          </a>
         </div>
-
       </div>
+      <a href="images/hero/theme-of-the-year.jpg" target="_blank" rel="noopener noreferrer"
+         class="block max-w-[530px] w-full mx-auto rounded-xl overflow-hidden shadow-2xl ring-1 ring-white/15 focus-visible:outline-offset-4">
+        <img src="images/hero/theme-of-the-year.jpg" alt="Open the 2026 theme poster featuring Abraham, Shadrach, Meshach and Abednego, and Paul and Silas"
+             width="1280" height="1280" class="w-full h-auto" loading="lazy">
+      </a>
     </div>
-  </section>
-
-  <!-- ═══════════════ FULL VIEWPORT AUTO-PLAYING VIDEO SECTION ═══════════════ -->
-  <section class="relative w-full h-screen min-h-[600px] max-h-[1080px] overflow-hidden bg-navy flex items-center justify-center" id="church-video">
-    
-    <!-- Background Video Covering 100% Viewport -->
-    <video 
-      id="church-video-player"
-      autoplay 
-      muted 
-      loop 
-      playsinline 
-      preload="auto"
-      disablePictureInPicture
-      class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-    >
-      <source src="images/hero/landing-2026.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-
-    <!-- Subtle Ambient Dark Overlay Gradient -->
-    <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/50 to-navy/70 z-10"></div>
-
-    <!-- Viewport Centered Overlay Content -->
-    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white flex flex-col items-center justify-center">
-      <h2 class="font-sora text-3xl sm:text-5xl md:text-7xl lg:text-[84px] font-bold text-white leading-[1.1] mb-4 sm:mb-5 drop-shadow-2xl uppercase tracking-wider">
-        2026<br>THE FAITH OF OUR FATHERS
-      </h2>
-      <p class="font-sora text-sm sm:text-lg md:text-xl text-gold font-medium max-w-2xl mx-auto leading-relaxed mb-2 drop-shadow tracking-wide">
-        For Authenticity & Greater Exploits
-      </p>
-      <p class="font-sora text-[11px] sm:text-sm font-semibold text-white/80 tracking-wider text-center">
-        HEBREWS 11 &nbsp;•&nbsp; JUDE 1 &nbsp;•&nbsp; JOHN 14:12
-      </p>
-    </div>
-
-    <script>
-      (function() {
-        var vid = document.getElementById('church-video-player');
-        if (vid) {
-          vid.muted = true;
-          var playVideo = function() {
-            vid.play().catch(function() {});
-          };
-          playVideo();
-          vid.addEventListener('pause', function() {
-            playVideo();
-          });
-          document.addEventListener('touchstart', playVideo, { once: true, passive: true });
-        }
-      })();
-    </script>
+    <dialog id="theme-film" aria-labelledby="theme-film-title" class="m-auto w-[min(94vw,960px)] bg-navy text-white backdrop:bg-black/80">
+      <div class="flex items-center justify-between gap-4 pl-5 pr-2 py-2">
+        <h3 id="theme-film-title" class="text-sm sm:text-base font-semibold">The Faith of Our Fathers</h3>
+        <form method="dialog"><button aria-label="Close video" class="w-11 h-11 text-xl hover:text-gold"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></form>
+      </div>
+      <video id="church-video-player" class="w-full max-h-[74vh] bg-black" preload="none" controls playsinline muted></video>
+    </dialog>
   </section>
 
   <!-- ═══════════════ THE GALLERY SECTION (PINTEREST MASONRY) ═══════════════ -->
@@ -649,19 +596,14 @@
         <!-- Initial Display Pins (Batch 1: 8 Photos) -->
 
         <!-- Pin 1: Church Choir -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin"
              data-src="images/ministries/church-choir.jpg"
              data-title="True Worshippers Choir"
              data-category="WORSHIP"
              data-desc="Joyful choir rendering uplifting praises and songs of adoration during divine worship.">
           <img src="images/ministries/church-choir.jpg" alt="True Worshippers Choir" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">WORSHIP</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">WORSHIP</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">True Worshippers Choir</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Joyful choir rendering uplifting praises and songs of adoration.</p>
@@ -670,19 +612,14 @@
         </div>
 
         <!-- Pin 2: Communion Service -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin"
              data-src="images/events/communion-service.jpg"
              data-title="Holy Communion Service"
              data-category="SACRAMENT"
              data-desc="Partaking in the Lord's Supper in remembrance of Christ's sacrifice and new covenant.">
           <img src="images/events/communion-service.jpg" alt="Holy Communion Service" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">SACRAMENT</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">SACRAMENT</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Holy Communion Service</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Partaking in the Lord's Supper in remembrance of Christ.</p>
@@ -691,19 +628,14 @@
         </div>
 
         <!-- Pin 3: Preaching -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin"
              data-src="images/ministries/preaching.jpg"
              data-title="Proclaiming the Gospel"
              data-category="SERMON"
              data-desc="Rev. Dr. Elvis Kwadwo Sarpong preaching the uncompromised Word of God with clarity and power.">
           <img src="images/ministries/preaching.jpg" alt="Proclaiming the Gospel" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">SERMON</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">SERMON</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Proclaiming the Gospel</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Preaching the uncompromised Word of God with clarity and power.</p>
@@ -712,19 +644,14 @@
         </div>
 
         <!-- Pin 4: Anointing Service -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin"
              data-src="images/events/anointing-service.jpg"
              data-title="Anointing & Healing Service"
              data-category="PRAYER"
              data-desc="Seeking divine unction, healing, and spiritual empowerment for God's people.">
           <img src="images/events/anointing-service.jpg" alt="Anointing & Healing Service" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">PRAYER</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">PRAYER</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Anointing & Healing Service</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Seeking divine unction, healing, and spiritual empowerment.</p>
@@ -733,19 +660,14 @@
         </div>
 
         <!-- Pin 5: Church Community Praising God -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin"
              data-src="images/ministries/church-community-praising-god.jpg"
              data-title="Congregational Praise"
              data-category="WORSHIP"
              data-desc="Church family united in joyful praise and thanksgiving for the Lord's goodness.">
           <img src="images/ministries/church-community-praising-god.jpg" alt="Congregational Praise" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">WORSHIP</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">WORSHIP</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Congregational Praise</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Church family united in joyful praise and thanksgiving.</p>
@@ -754,19 +676,14 @@
         </div>
 
         <!-- Pin 6: Children Ministry -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin"
              data-src="images/ministries/children-ministry.jpg"
              data-title="Children's Ministry"
              data-category="MINISTRY"
              data-desc="Nurturing young minds in Biblical truth, prayer, and Christian fellowship.">
           <img src="images/ministries/children-ministry.jpg" alt="Children's Ministry" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">MINISTRY</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">MINISTRY</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Children's Ministry</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Nurturing young minds in Biblical truth and Christian fellowship.</p>
@@ -775,19 +692,14 @@
         </div>
 
         <!-- Pin 7: Men's Ministry -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin"
              data-src="images/ministries/mens-ministry.jpg"
              data-title="Men of Valor Fellowship"
              data-category="FELLOWSHIP"
              data-desc="Equipping Christian men to lead with godly integrity in their homes and community.">
           <img src="images/ministries/mens-ministry.jpg" alt="Men of Valor Fellowship" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">FELLOWSHIP</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">FELLOWSHIP</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Men of Valor Fellowship</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Equipping Christian men to lead with godly integrity.</p>
@@ -796,19 +708,14 @@
         </div>
 
         <!-- Pin 8: Women's Ministry -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin"
              data-src="images/ministries/womens-ministry.jpg"
              data-title="Virtuous Women Fellowship"
              data-category="FELLOWSHIP"
              data-desc="Empowering women through prayer, biblical mentorship, and compassionate service.">
           <img src="images/ministries/womens-ministry.jpg" alt="Virtuous Women Fellowship" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">FELLOWSHIP</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">FELLOWSHIP</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Virtuous Women Fellowship</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Empowering women through prayer and biblical mentorship.</p>
@@ -819,19 +726,14 @@
         <!-- Hidden Pins Revealed by "See More" Button -->
 
         <!-- Pin 9: Royal Rangers -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/ministries/royal-rangers.jpg"
              data-title="Royal Rangers Brigade"
              data-category="YOUTH"
              data-desc="Building spiritual character, outdoor skills, and servant leadership in young boys and girls.">
           <img src="images/ministries/royal-rangers.jpg" alt="Royal Rangers Brigade" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">YOUTH</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">YOUTH</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Royal Rangers Brigade</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Building spiritual character and servant leadership in our youth.</p>
@@ -840,19 +742,14 @@
         </div>
 
         <!-- Pin 10: Children's Day Ceremony -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/childrens-day-ceremony.jpg"
              data-title="Children's Day Celebration"
              data-category="CELEBRATION"
              data-desc="Celebrating our children with scripture recitations, songs, and special performances.">
           <img src="images/events/childrens-day-ceremony.jpg" alt="Children's Day Celebration" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">CELEBRATION</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">CELEBRATION</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Children's Day Celebration</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Celebrating our children with scripture recitations and performances.</p>
@@ -861,19 +758,14 @@
         </div>
 
         <!-- Pin 11: Carols Night -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/carols-night.jpg"
              data-title="Festival of Nine Lessons & Carols"
              data-category="EVENTS"
              data-desc="A memorable evening of festive Christmas carols, scripture readings, and holiday joy.">
           <img src="images/events/carols-night.jpg" alt="Festival of Nine Lessons & Carols" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">EVENTS</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">EVENTS</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Festival of Nine Lessons & Carols</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">A memorable evening of festive Christmas carols and worship.</p>
@@ -882,19 +774,14 @@
         </div>
 
         <!-- Pin 12: Cultural Day -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/cultural-day.jpg"
              data-title="Ghanaian Heritage & Cultural Day"
              data-category="CULTURE"
              data-desc="Celebrating God's blessings in rich Ghanaian traditional regalia and indigenous worship.">
           <img src="images/events/cultural-day.jpg" alt="Ghanaian Heritage & Cultural Day" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">CULTURE</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">CULTURE</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Ghanaian Heritage & Cultural Day</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Celebrating God's blessings in rich traditional attire.</p>
@@ -903,19 +790,14 @@
         </div>
 
         <!-- Pin 13: Child Dedication -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/child-dedication.jpg"
              data-title="Child Dedication Ceremony"
              data-category="FAMILY"
              data-desc="Presenting babies to the Lord for His guidance, wisdom, and lifelong protection.">
           <img src="images/events/child-dedication.jpg" alt="Child Dedication Ceremony" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">FAMILY</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">FAMILY</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Child Dedication Ceremony</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Presenting babies to the Lord for His guidance and blessing.</p>
@@ -924,19 +806,14 @@
         </div>
 
         <!-- Pin 14: Marital Blessing -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/marital-blessing.jpg"
              data-title="Marital Blessing Service"
              data-category="FAMILY"
              data-desc="Honouring holy matrimony and committing Christian marriages to God's divine grace.">
           <img src="images/events/marital-blessing.jpg" alt="Marital Blessing Service" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">FAMILY</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">FAMILY</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Marital Blessing Service</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Honouring holy matrimony and God's covenant foundation.</p>
@@ -945,19 +822,14 @@
         </div>
 
         <!-- Pin 15: Church Awards -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/church-awards.jpg"
              data-title="Leadership & Excellence Awards"
              data-category="HONOUR"
              data-desc="Recognizing faithful workers and dedicated servants in the house of the Lord.">
           <img src="images/events/church-awards.jpg" alt="Leadership & Excellence Awards" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">HONOUR</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">HONOUR</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Leadership & Excellence Awards</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Recognizing faithful workers in the house of the Lord.</p>
@@ -966,19 +838,14 @@
         </div>
 
         <!-- Pin 16: Children's Home Donation -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/childrens-home-donation.jpg"
              data-title="Community Benevolence Outreach"
              data-category="OUTREACH"
              data-desc="Sharing Christ's love through charitable giving, donations, and community support.">
           <img src="images/events/childrens-home-donation.jpg" alt="Community Benevolence Outreach" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">OUTREACH</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">OUTREACH</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Community Benevolence Outreach</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Sharing Christ's love through charitable giving and donations.</p>
@@ -987,19 +854,14 @@
         </div>
 
         <!-- Pin 17: Theatre Play -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/theatre-play.jpg"
              data-title="Kingdom Drama Production"
              data-category="MINISTRY"
              data-desc="Powerful gospel drama and theatrical storytelling depicting biblical truths.">
           <img src="images/events/theatre-play.jpg" alt="Kingdom Drama Production" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">MINISTRY</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">MINISTRY</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Kingdom Drama Production</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Powerful gospel drama depicting biblical truths.</p>
@@ -1008,19 +870,14 @@
         </div>
 
         <!-- Pin 18: Church Fellowship 1 -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/ministries/church-fellowship-1.jpg"
              data-title="Sunday Family Fellowship"
              data-category="COMMUNITY"
              data-desc="Members sharing joyful moments and warm kingdom fellowship after service.">
           <img src="images/ministries/church-fellowship-1.jpg" alt="Sunday Family Fellowship" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">COMMUNITY</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">COMMUNITY</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Sunday Family Fellowship</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Members sharing joyful moments and warm kingdom fellowship.</p>
@@ -1029,19 +886,14 @@
         </div>
 
         <!-- Pin 19: Church Fellowship 2 -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/ministries/church-fellowship-2.jpg"
              data-title="Kingdom Gathering"
              data-category="COMMUNITY"
              data-desc="Sharing smiles, testimonies, and spiritual encouragement across generations.">
           <img src="images/ministries/church-fellowship-2.jpg" alt="Kingdom Gathering" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">COMMUNITY</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">COMMUNITY</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Kingdom Gathering</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Sharing smiles, testimonies, and spiritual encouragement.</p>
@@ -1050,19 +902,14 @@
         </div>
 
         <!-- Pin 20: Birthday honouring -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/birthday-honouring.jpg"
              data-title="Honorary Celebration"
              data-category="CELEBRATION"
              data-desc="Celebrating God's grace and faithfulness in the lives of our beloved church members.">
           <img src="images/events/birthday-honouring.jpg" alt="Honorary Celebration" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">CELEBRATION</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">CELEBRATION</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Honorary Celebration</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Celebrating God's grace and faithfulness in members' lives.</p>
@@ -1071,19 +918,14 @@
         </div>
 
         <!-- Pin 21: Funeral Thanksgiving -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/funeral-thanksgiving.jpg"
              data-title="Memorial Thanksgiving Service"
              data-category="THANKSGIVING"
              data-desc="Giving glory to God for lives dedicated to the gospel and kingdom service.">
           <img src="images/events/funeral-thanksgiving.jpg" alt="Memorial Thanksgiving Service" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">THANKSGIVING</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">THANKSGIVING</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Memorial Thanksgiving Service</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Giving glory to God for lives dedicated to kingdom service.</p>
@@ -1092,19 +934,14 @@
         </div>
 
         <!-- Pin 22: Old Lady praising God -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/ministries/old-lady-praising-god.jpg"
              data-title="Joy in His Presence"
              data-category="WORSHIP"
              data-desc="Elderly saints expressing unhindered praise and gratitude to the Lord.">
           <img src="images/ministries/old-lady-praising-god.jpg" alt="Joy in His Presence" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">WORSHIP</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">WORSHIP</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Joy in His Presence</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Elderly saints expressing unhindered praise and gratitude.</p>
@@ -1113,19 +950,14 @@
         </div>
 
         <!-- Pin 23: Presentation to head pastor -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/presentation-to-head-pastor.jpg"
              data-title="Pastoral Appreciation Presentation"
              data-category="HONOUR"
              data-desc="Expressing heartfelt gratitude to Rev. Dr. Elvis Kwadwo Sarpong for faithful leadership.">
           <img src="images/events/presentation-to-head-pastor.jpg" alt="Pastoral Appreciation Presentation" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">HONOUR</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">HONOUR</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Pastoral Appreciation Presentation</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Expressing heartfelt gratitude to Rev. Dr. Elvis Kwadwo Sarpong.</p>
@@ -1134,19 +966,14 @@
         </div>
 
         <!-- Pin 24: Scripture Reading -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/events/scripture-reading.jpg"
              data-title="Public Reading of Scripture"
              data-category="SERMON"
              data-desc="Declaring Holy Scripture to inspire and anchor the faith of believers.">
           <img src="images/events/scripture-reading.jpg" alt="Public Reading of Scripture" loading="lazy" decoding="async" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">SERMON</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">SERMON</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">Public Reading of Scripture</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Declaring Holy Scripture to inspire and anchor the faith.</p>
@@ -1155,19 +982,14 @@
         </div>
 
         <!-- Pin 25: Praises -->
-        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-pointer gallery-pin hidden gallery-hidden-pin"
+        <div class="break-inside-avoid inline-block w-full group relative rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-navy cursor-zoom-in gallery-pin hidden gallery-hidden-pin"
              data-src="images/ministries/praises.jpg"
              data-title="High Praises & Exaltation"
              data-category="WORSHIP"
              data-desc="Exalting the Lord with songs of victory, clapping, and joyful praise.">
           <img src="images/ministries/praises.jpg" alt="High Praises & Exaltation" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">WORSHIP</span>
-              <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
-                <i class="fa-solid fa-expand text-xs"></i>
-              </div>
-            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-gold text-navy font-sora text-[10px] font-bold tracking-wider uppercase">WORSHIP</span>
             <div>
               <h3 class="font-sora text-base font-bold text-white mb-1">High Praises & Exaltation</h3>
               <p class="font-inter text-xs text-white/80 line-clamp-2">Exalting the Lord with songs of victory and joyful praise.</p>
@@ -1181,7 +1003,6 @@
       <div id="gallery-see-more-container" class="mt-14 text-center">
         <button id="gallery-see-more-btn" type="button" class="inline-flex items-center justify-center gap-3 px-8 py-4 font-sora text-sm font-bold text-navy bg-gold rounded-none shadow-lg hover:bg-gold-secondary hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 group cursor-pointer">
           <span>See More Photos</span>
-          <i class="fa-solid fa-chevron-down text-xs group-hover:translate-y-0.5 transition-transform"></i>
         </button>
       </div>
 
@@ -1363,6 +1184,7 @@
   <script src="js/navbar.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/board.js"></script>
+  <script src="js/theme.js"></script>
   <script src="js/gallery.js"></script>
 </body>
 </html>

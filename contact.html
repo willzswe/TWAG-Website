@@ -93,6 +93,7 @@
   <script src="js/tailwind.config.js"></script>
 
   <!-- Pure Tailwind Helper & Animation Styles -->
+  <link rel="stylesheet" href="css/page-hero.css">
   <style>
     .navbar--hidden { transform: translateY(-100%); }
     /* ── Mobile Menu Toggle Bars ── */
@@ -130,6 +131,23 @@
     a.navbar__mobile-cta,
     #back-to-top {
       border-radius: 0 !important;
+    }
+
+    #contact-form :is(input, select, textarea) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      margin-top: .5rem;
+      padding: .7rem .8rem;
+      background: white;
+      border: 1px solid #d0d5dd;
+      border-radius: .4rem;
+      font: 400 1rem/1.5 Inter, sans-serif;
+    }
+    #contact-form :is(input, select, textarea):focus {
+      outline: 2px solid #fccf1c;
+      outline-offset: 1px;
+      border-color: #01000f;
     }
   </style>
 
@@ -204,306 +222,104 @@
 
   <!-- ═══════════════ PAGE MAIN CONTENT ═══════════════ -->
   <main class="flex-grow">
-
-    <!-- ═══════════════ HERO SECTION ═══════════════ -->
-    <section class="relative py-12 sm:py-16 lg:py-20 bg-navy text-white text-center overflow-hidden border-b border-navy/10">
-      <img src="images/ministries/church-fellowship-1.jpg" alt="True Worshippers A/G Church Fellowship" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
-      <div class="absolute inset-0 bg-navy/75 pointer-events-none"></div>
-
-      <div class="relative max-w-[1280px] mx-auto px-6 md:px-12 text-center z-10">
-        <!-- Main Title -->
-        <h1 class="font-sora text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-3 drop-shadow-md">
-          Contact Us
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="font-inter text-sm sm:text-base md:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
-          We'd love to hear from you. Reach out for any enquiry, prayer request, or visit.
-        </p>
+    <section class="page-hero">
+      <img src="images/ministries/praises.jpg" alt="" fetchpriority="high" style="object-position: 50% 15%">
+      <div class="page-hero__content">
+        <h1>Contact Us</h1>
+        <p class="page-hero__description">Planning your first visit or looking for someone to pray with you? We’d love to hear from you.</p>
+        <div class="page-hero__links">
+          <a href="#write">Write to us</a>
+          <a href="#visit">Find us</a>
+        </div>
       </div>
     </section>
 
-    <!-- ═══════════════ SECTION 1: LOCATION & MAP ═══════════════ -->
-    <section class="py-10 sm:py-14 bg-cream">
-      <div class="max-w-[980px] mx-auto px-6 md:px-8">
-        
-        <!-- Section Header -->
-        <div class="mb-6 text-left">
-          <h2 class="font-sora text-xl sm:text-3xl font-extrabold text-navy leading-tight">
-            Old Tafo-Abono
-          </h2>
+    <section class="max-w-[1280px] mx-auto px-6 md:px-12 py-12 lg:py-20 grid lg:grid-cols-[.8fr_1.2fr] gap-12 xl:gap-24" aria-labelledby="office-heading">
+      <div class="min-w-0 lg:pt-5">
+        <h2 id="office-heading" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Church office</h2>
+        <p class="mt-3 font-inter text-muted">Monday to Friday, 9:00 AM – 5:00 PM</p>
+        <div class="mt-7 border-y border-navy/15 divide-y divide-navy/15">
+          <a href="tel:+233593037700" class="block py-5 hover:underline decoration-gold decoration-2 underline-offset-4">
+            <span><span class="block text-muted text-sm font-inter mb-1">Call us</span>
+              <strong class="sm:text-lg">+233 59 303 7700</strong></span>
+          </a>
+          <a href="https://wa.me/233593037700" target="_blank" rel="noopener noreferrer" class="block py-5 hover:underline decoration-gold decoration-2 underline-offset-4">
+            <span><span class="block text-muted text-sm font-inter mb-1">WhatsApp</span>
+              <strong class="sm:text-lg">Start a chat</strong></span>
+          </a>
+          <a id="office-email" href="mailto:info@trueworshippersag.org" class="block py-5 hover:underline decoration-gold decoration-2 underline-offset-4">
+            <span class="min-w-0"><span class="block text-muted text-sm font-inter mb-1">Email us</span>
+              <strong class="text-sm sm:text-base [overflow-wrap:anywhere]">info@trueworshippersag.org</strong></span>
+          </a>
         </div>
-
-        <!-- Google Map Container -->
-        <div class="w-full h-[300px] sm:h-[380px] rounded-2xl shadow-md border border-navy/10 overflow-hidden mb-6 bg-surface">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.2774381569575!2d-1.623096224957914!3d6.735969793260239!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdb972478202c75%3A0x399f3c3ad84241a6!2sTrue%20Worshippers%20AG!5e0!3m2!1sen!2sus!4v1785276630619!5m2!1sen!2sus" 
-            width="100%" 
-            height="100%" 
-            style="border:0;" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="True Worshippers A/G Location Map"
-          ></iframe>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm font-semibold">
+          <a href="https://web.facebook.com/TrueWorshippersAG" target="_blank" rel="noopener noreferrer" class="py-2 underline decoration-gold decoration-2 underline-offset-4 hover:decoration-navy">
+            Facebook
+          </a>
+          <a href="https://www.youtube.com/@trueworshippersag" target="_blank" rel="noopener noreferrer" class="py-2 underline decoration-gold decoration-2 underline-offset-4 hover:decoration-navy">
+            YouTube
+          </a>
         </div>
-
-        <!-- Contact Info Details List -->
-        <div class="bg-surface rounded-2xl p-5 sm:p-7 border border-navy/10 shadow-sm space-y-4 font-inter text-sm text-navy">
-          
-          <!-- Item 1: Address -->
-          <div class="flex items-start gap-3.5">
-            <div class="w-8 h-8 rounded-lg bg-navy/5 text-navy flex items-center justify-center text-xs shrink-0 mt-0.5">
-              <i class="fa-solid fa-location-dot"></i>
-            </div>
-            <div>
-              <strong class="block font-sora text-xs font-bold text-navy/70 uppercase tracking-wider mb-0.5">Address</strong>
-              <p class="font-inter text-navy/90 font-medium">AK-158-9334, Old Tafo-Abono, Kumasi, Ashanti Region, Ghana</p>
-            </div>
-          </div>
-
-          <!-- Item 2: Postal Address -->
-          <div class="flex items-start gap-3.5 pt-3 border-t border-navy/5">
-            <div class="w-8 h-8 rounded-lg bg-navy/5 text-navy flex items-center justify-center text-xs shrink-0 mt-0.5">
-              <i class="fa-solid fa-box-archive"></i>
-            </div>
-            <div>
-              <strong class="block font-sora text-xs font-bold text-navy/70 uppercase tracking-wider mb-0.5">Postal Address</strong>
-              <p class="font-inter text-navy/90 font-medium">P.O. Box TA 220, Old Tafo, Kumasi, Ghana</p>
-            </div>
-          </div>
-
-          <!-- Item 3: Phone -->
-          <div class="flex items-start gap-3.5 pt-3 border-t border-navy/5">
-            <div class="w-8 h-8 rounded-lg bg-navy/5 text-navy flex items-center justify-center text-xs shrink-0 mt-0.5">
-              <i class="fa-solid fa-phone"></i>
-            </div>
-            <div>
-              <strong class="block font-sora text-xs font-bold text-navy/70 uppercase tracking-wider mb-0.5">Phone</strong>
-              <a href="tel:+233593037700" class="font-inter text-navy font-bold hover:text-gold-dark transition-colors">+233 59 303 7700</a>
-            </div>
-          </div>
-
-          <!-- Item 4: Email -->
-          <div class="flex items-start gap-3.5 pt-3 border-t border-navy/5">
-            <div class="w-8 h-8 rounded-lg bg-navy/5 text-navy flex items-center justify-center text-xs shrink-0 mt-0.5">
-              <i class="fa-solid fa-envelope"></i>
-            </div>
-            <div>
-              <strong class="block font-sora text-xs font-bold text-navy/70 uppercase tracking-wider mb-0.5">Email</strong>
-              <a href="mailto:info@trueworshippersag.org" class="font-inter text-navy font-bold hover:text-gold-dark transition-colors break-all">info@trueworshippersag.org</a>
-            </div>
-          </div>
-
-          <!-- Item 5: Office Hours -->
-          <div class="flex items-start gap-3.5 pt-3 border-t border-navy/5">
-            <div class="w-8 h-8 rounded-lg bg-navy/5 text-navy flex items-center justify-center text-xs shrink-0 mt-0.5">
-              <i class="fa-regular fa-clock"></i>
-            </div>
-            <div>
-              <strong class="block font-sora text-xs font-bold text-navy/70 uppercase tracking-wider mb-0.5">Office Hours</strong>
-              <p class="font-inter text-navy/90 font-medium">Monday &ndash; Friday: 9:00 AM &ndash; 5:00 PM</p>
-            </div>
-          </div>
-
-        </div>
-
       </div>
-    </section>
 
-    <!-- ═══════════════ SECTION 2: SEND A MESSAGE (CONTACT FORM) ═══════════════ -->
-    <section class="py-10 sm:py-14 bg-surface border-y border-navy/10 relative">
-      <div class="max-w-[620px] mx-auto px-4 sm:px-6">
-        
-        <!-- Section Header -->
-        <div class="mb-6 text-center">
-          <h2 class="font-sora text-xl sm:text-3xl font-extrabold text-navy leading-tight">
-            Contact Form
-          </h2>
-        </div>
-
-        <!-- Contact Form Container Card -->
-        <div class="bg-cream/60 rounded-2xl p-5 sm:p-7 border border-navy/10 shadow-md backdrop-blur-md">
-          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-
-            <!-- Full Name Input -->
-            <div>
-              <label for="full-name" class="sr-only">Your Full Name</label>
-              <input 
-                type="text" 
-                id="full-name" 
-                name="full-name" 
-                placeholder="Your Full Name" 
-                class="w-full px-3.5 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm"
-                required
-              >
-            </div>
-
-            <!-- Email Address Input -->
-            <div>
-              <label for="email-address" class="sr-only">Your Email Address</label>
-              <input 
-                type="email" 
-                id="email-address" 
-                name="email-address" 
-                placeholder="Your Email Address" 
-                class="w-full px-3.5 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm"
-                required
-              >
-            </div>
-
-            <!-- Phone Number Input -->
-            <div>
-              <label for="phone-number" class="sr-only">Phone Number (optional)</label>
-              <input 
-                type="tel" 
-                id="phone-number" 
-                name="phone-number" 
-                placeholder="Phone Number (optional)" 
-                class="w-full px-3.5 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm"
-              >
-            </div>
-
-            <!-- Select Enquiry Type Dropdown -->
-            <div>
-              <label for="enquiry-type" class="sr-only">Select enquiry type</label>
-              <div class="relative">
-                <select 
-                  id="enquiry-type" 
-                  name="enquiry-type" 
-                  class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm appearance-none cursor-pointer"
-                  required
-                >
-                  <option value="" disabled selected>Select enquiry type</option>
-                  <option value="General Enquiry">General Enquiry</option>
-                  <option value="Prayer Request">Prayer Request</option>
-                  <option value="Pastoral Counseling">Pastoral Counseling</option>
-                  <option value="Membership & Baptism">Membership & Baptism</option>
-                  <option value="Media & Info">Media & Information</option>
-                </select>
-                <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-navy/60">
-                  <i class="fa-solid fa-chevron-down text-xs"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Message Textarea -->
-            <div>
-              <label for="message" class="sr-only">Your message...</label>
-              <textarea 
-                id="message" 
-                name="message" 
-                rows="4" 
-                placeholder="Your message..." 
-                class="w-full px-3.5 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm resize-y"
-                required
-              ></textarea>
-            </div>
-
-            <!-- Submit CTA Button -->
-            <button 
-              type="submit" 
-              class="w-full py-3 px-5 rounded-none bg-gold text-navy hover:bg-gold-secondary font-sora text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 cursor-pointer"
-            >
-              <span>Send Message</span>
-              <i class="fa-solid fa-paper-plane text-xs"></i>
+      <div id="write" class="min-w-0 scroll-mt-28 bg-white border border-navy/10 rounded-2xl p-5 sm:p-8 lg:p-9">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Write to us</h2>
+        <p class="mt-2 text-muted text-sm font-inter">You’ll review and send your message in your email app.</p>
+        <form id="contact-form" class="mt-6 grid sm:grid-cols-2 gap-5 text-sm font-semibold">
+          <label for="full-name">Full name
+            <input id="full-name" name="full-name" pattern=".*\S.*" autocomplete="name" maxlength="100" required>
+          </label>
+          <label for="email-address">Email address
+            <input id="email-address" type="email" name="email-address" autocomplete="email" maxlength="254" required>
+          </label>
+          <label for="phone-number">Phone <span class="font-normal text-muted">(optional)</span>
+            <input id="phone-number" type="tel" name="phone-number" autocomplete="tel" maxlength="30">
+          </label>
+          <label for="enquiry-type">Enquiry type
+            <select id="enquiry-type" name="enquiry-type" required>
+              <option>General Enquiry</option>
+              <option>Prayer Request</option>
+              <option>Pastoral Counseling</option>
+              <option>Membership &amp; Baptism</option>
+              <option>Media &amp; Information</option>
+            </select>
+          </label>
+          <label for="message" class="sm:col-span-2">Message
+            <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+          </label>
+          <div class="sm:col-span-2 flex items-center flex-wrap gap-x-5 gap-y-2">
+            <button type="submit" disabled class="inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-secondary transition-colors font-bold px-5 py-3.5">
+              Open email draft
             </button>
-
-          </form>
-        </div>
-
+          </div>
+          <noscript>Please use the church office email link to write to us.</noscript>
+          <p id="contact-status" role="status" class="sm:col-span-2 font-inter font-normal text-muted empty:hidden break-words"></p>
+        </form>
       </div>
     </section>
 
-    <!-- ═══════════════ SECTION 3: FOLLOW US (SOCIAL MEDIA) ═══════════════ -->
-    <section class="py-12 sm:py-16 bg-cream">
-      <div class="max-w-[980px] mx-auto px-6 md:px-8">
-        
-        <!-- Section Header -->
-        <div class="mb-8 text-left">
-          <h2 class="font-sora text-xl sm:text-3xl font-extrabold text-navy leading-tight">
-            Social Media
-          </h2>
+    <section id="visit" class="bg-white border-t border-borderSubtle/60 scroll-mt-20">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 py-12 lg:py-20 grid lg:grid-cols-[.8fr_1.2fr] gap-9 lg:gap-12 xl:gap-24">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Visit us</h2>
+          <p class="mt-4 text-lg font-bold">Old Tafo-Abono</p>
+          <p class="mt-1 font-inter text-muted">AK-158-9334, Kumasi, Ashanti Region, Ghana</p>
+          <dl class="my-6 space-y-4 text-sm">
+            <div><dt class="font-bold">Sunday worship</dt>
+              <dd class="mt-1 text-muted font-inter text-base">8:30 AM – 12:00 PM</dd></div>
+            <div><dt class="font-bold">Postal address</dt>
+              <dd class="mt-1 text-muted font-inter text-base">P.O. Box TA 220, Old Tafo, Kumasi, Ghana</dd></div>
+          </dl>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=True+Worshippers+AG%2C+Old+Tafo-Abono%2C+Kumasi%2C+Ghana" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-3 bg-navy text-white text-sm font-bold px-6 py-3.5 hover:text-gold transition-colors">
+            Get directions
+          </a>
         </div>
-
-        <!-- 3-Column Social Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-
-          <!-- Card 1: YouTube -->
-          <div class="bg-surface rounded-2xl p-6 border border-navy/10 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between items-center text-center">
-            <div class="mb-4">
-              <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-xs">
-                <i class="fa-brands fa-youtube"></i>
-              </div>
-              <h3 class="font-sora text-base font-bold text-navy mb-1">YouTube</h3>
-              <p class="font-inter text-xs text-muted leading-relaxed">
-                Watch sermons & live streams
-              </p>
-            </div>
-
-            <a 
-              href="https://www.youtube.com/@trueworshippersag" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="w-full py-2.5 px-4 rounded-lg bg-gold text-navy hover:bg-gold-secondary font-sora text-xs font-bold uppercase tracking-wider transition-all shadow-sm hover:shadow active:scale-95 flex items-center justify-center text-center"
-            >
-              <span>Subscribe</span>
-            </a>
-          </div>
-
-          <!-- Card 2: Facebook -->
-          <div class="bg-surface rounded-2xl p-6 border border-navy/10 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between items-center text-center">
-            <div class="mb-4">
-              <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-xs">
-                <i class="fa-brands fa-facebook"></i>
-              </div>
-              <h3 class="font-sora text-base font-bold text-navy mb-1">Facebook</h3>
-              <p class="font-inter text-xs text-muted leading-relaxed">
-                Follow for updates & events
-              </p>
-            </div>
-
-            <a 
-              href="https://web.facebook.com/TrueWorshippersAG" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="w-full py-2.5 px-4 rounded-lg bg-gold text-navy hover:bg-gold-secondary font-sora text-xs font-bold uppercase tracking-wider transition-all shadow-sm hover:shadow active:scale-95 flex items-center justify-center text-center"
-            >
-              <span>Follow</span>
-            </a>
-          </div>
-
-          <!-- Card 3: WhatsApp -->
-          <div class="bg-surface rounded-2xl p-6 border border-navy/10 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between items-center text-center">
-            <div class="mb-4">
-              <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center text-2xl mx-auto mb-3 shadow-xs">
-                <i class="fa-brands fa-whatsapp"></i>
-              </div>
-              <h3 class="font-sora text-base font-bold text-navy mb-1">WhatsApp</h3>
-              <p class="font-inter text-xs text-muted leading-relaxed">
-                Reach out to us directly
-              </p>
-            </div>
-
-            <a 
-              href="https://wa.me/233593037700" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="w-full py-2.5 px-4 rounded-lg bg-gold text-navy hover:bg-gold-secondary font-sora text-xs font-bold uppercase tracking-wider transition-all shadow-sm hover:shadow active:scale-95 flex items-center justify-center text-center"
-            >
-              <span>Text Us</span>
-            </a>
-          </div>
-
-        </div>
-
+        <iframe title="Map of True Worshippers A/G in Old Tafo-Abono" class="w-full h-80 lg:h-full min-h-[320px] rounded-2xl bg-cream border border-navy/10"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.2774381569575!2d-1.623096224957914!3d6.735969793260239!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdb972478202c75%3A0x399f3c3ad84241a6!2sTrue%20Worshippers%20AG!5e0!3m2!1sen!2sus!4v1785276630619!5m2!1sen!2sus" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
     </section>
-
   </main>
-
-  <!-- ═══════════════ TOAST FEEDBACK CONTAINER ═══════════════ -->
-  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[1100] flex flex-col items-center gap-2 pointer-events-none"></div>
 
   <!-- ═══════════════ FOOTER ═══════════════ -->
   <footer class="bg-navy text-white pt-20 pb-10 border-t border-gold/30 mt-auto" role="contentinfo">

@@ -84,6 +84,7 @@
   <script src="js/tailwind.config.js"></script>
 
   <!-- Pure Tailwind Helper & Custom Animation Styles -->
+  <link rel="stylesheet" href="css/page-hero.css">
   <style>
     .navbar--hidden { transform: translateY(-100%); }
     /* ── Mobile Menu Toggle Bars ── */
@@ -123,12 +124,149 @@
     }
     .navbar__mobile-link--active { color: #fccf1c !important; font-weight: 600; }
 
-    /* Custom Pulse & Glows */
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.4; transform: scale(1); }
-      50% { opacity: 0.8; transform: scale(1.05); }
+    /* Transfer details */
+    .transfer-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      container-type: inline-size;
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      border-radius: 1.25rem;
+      background: var(--card);
     }
-    .animate-pulse-glow { animation: pulseGlow 4s ease-in-out infinite; }
+    .transfer-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: repeating-radial-gradient(circle at 100% 108%, transparent 0 9px, var(--line) 10px 11px);
+      mask-image: radial-gradient(circle at 100% 108%, black 0 33%, transparent 52%);
+    }
+    #momo {
+      --line: rgb(1 0 15 / 8%);
+      --card: linear-gradient(115deg, #ffda4e, #ffca08 72%);
+    }
+    #bank {
+      --line: rgb(255 255 255 / 9%);
+      --card: linear-gradient(115deg, #051c3b, #005378);
+      color: white;
+    }
+    .transfer-card h3 { font-size: clamp(1rem, 6cqi, 1.5rem); }
+    .transfer-card .recipient { font-size: clamp(0.875rem, 5.1cqi, 1rem); }
+    .provider-logo {
+      width: 5.5rem;
+      height: 3.25rem;
+      overflow: hidden;
+      border-radius: 0.5rem;
+      flex-shrink: 0;
+    }
+    .provider-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .account-label {
+      font: 600 0.875rem/1.5 'Inter', sans-serif;
+      opacity: 0.83;
+    }
+    .account-number {
+      font-size: clamp(1.1rem, 6.8cqi, 2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      user-select: all;
+    }
+    .copy-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: #01000f;
+      color: white;
+    }
+    #bank .copy-number { background: white; color: #01000f; }
+    .copy-number:hover { opacity: 0.87; }
+    .copy-number:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
+    @container (min-width: 300px) {
+      .copy-number { min-width: 6.25rem; }
+      .copy-number span { position: static; width: auto; height: auto; clip: auto; }
+    }
+    @container (max-width: 299px) {
+      .account-number { font-size: clamp(1rem, 7.7cqi, 1.45rem); }
+      .provider-logo { width: 4.5rem; height: 3rem; }
+    }
+
+    /* Contribution form and transfer summary */
+    #giving-form legend, #giving-form label:not(.method-option) {
+      display: block;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 0.625rem;
+    }
+    .method-option, .preset-btn, .giving-field {
+      min-width: 0;
+      border: 1px solid #cbd1da;
+      background: white;
+      padding: 0.75rem;
+      min-height: 3.125rem;
+    }
+    .method-option, .preset-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding-inline: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .method-option:hover, .preset-btn:hover, .giving-field:hover { border-color: #01000f; }
+    .method-option:has(:checked), .preset-btn[aria-pressed="true"] {
+      color: #fccf1c;
+      background: #01000f;
+      border-color: #01000f;
+    }
+    .method-option:has(:focus-visible), .giving-field:focus, .preset-btn:focus-visible {
+      outline: 2px solid #303181;
+      outline-offset: 3px;
+    }
+    .giving-field { display: block; width: 100%; font: 1rem/1.5 'Inter', sans-serif; }
+    #custom-amount { padding-left: 4.25rem; }
+    #giving-modal dl > div {
+      display: flex;
+      gap: 1rem;
+      justify-content: space-between;
+      padding-block: 0.75rem;
+      font-size: 0.875rem;
+    }
+    @media (max-width: 360px) {
+      #giving-modal dl > div { flex-direction: column; gap: 0.125rem; padding-block: 0.55rem; }
+      #giving-modal dl dd { text-align: left; }
+    }
+    #giving-modal dl > div[hidden] { display: none; }
+    #giving-modal dt { color: #475467; flex-shrink: 0; }
+    #giving-modal dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+    html:has(#giving-modal[open]) { overflow: hidden; }
+    .giving-details summary { list-style: none; cursor: pointer; }
+    .giving-details summary::-webkit-details-marker { display: none; }
+    .giving-details summary .fa-plus { width: 1.5rem; text-align: center; flex-shrink: 0; }
+    .giving-details[open] > summary .fa-plus::before { content: "\f068"; }
+    #faq-accordion summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.375rem 0;
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      font-weight: 600;
+    }
+    #faq-accordion p {
+      padding: 0 1.5rem 1.375rem 0;
+      font: 1rem/1.7 'Inter', sans-serif;
+      color: #475467;
+    }
   </style>
 
 </head>
@@ -199,486 +337,226 @@
 
   <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
   <main class="flex-grow">
-
-    <!-- ═══════════════ HERO BANNER SECTION ═══════════════ -->
-    <section class="relative bg-navy text-white py-12 sm:py-16 lg:py-20 overflow-hidden border-b border-gold/20 shadow-2xl">
-      <!-- Background Image with Overlay -->
-      <img src="images/ministries/church-community-praising-god.jpg" alt="True Worshippers A/G Congregation Worshipping" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
-      <div class="absolute inset-0 bg-navy/75 pointer-events-none"></div>
-
-      <div class="relative max-w-[1280px] mx-auto px-6 md:px-12 text-center z-10">
-        
-        <!-- Scripture Quote Banner -->
-        <div class="max-w-3xl mx-auto mb-5 text-center">
-          <p class="font-serifQuote italic text-base sm:text-lg md:text-xl lg:text-2xl text-gold/95 leading-relaxed drop-shadow-sm">
-            &ldquo;Bring the full tithe into the storehouse, that there may be food in my house.&rdquo;
-          </p>
-          <span class="block mt-1.5 font-sora text-xs sm:text-sm uppercase tracking-widest text-white/80 font-semibold">Malachi 3:10</span>
+    <section class="page-hero">
+      <img src="images/ministries/church-community-praising-god.jpg" alt="" fetchpriority="high" style="object-position: 50% 47%">
+      <div class="page-hero__content">
+        <h1>Give to God’s Work</h1>
+        <p class="page-hero__description">“Bring the full tithe into the storehouse, that there may be food in my house.”</p>
+        <p class="mt-2 text-sm font-semibold text-gold">Malachi 3:10</p>
+        <div class="page-hero__links">
+          <a href="#donate">Ways to give</a>
+          <a href="#giving-faq">Giving FAQs</a>
         </div>
+      </div>
+    </section>
 
-        <!-- Main Title -->
-        <h1 class="font-sora text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-3 drop-shadow-md">
-          Give to God's Work
-        </h1>
 
-        <!-- Subtitle -->
-        <p class="font-inter text-sm sm:text-base md:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
-          Your giving fuels ministry, supports the community, and advances the Kingdom of God.
+    <!-- Transfer details are also used by the contribution summary. -->
+    <section id="donate" aria-labelledby="transfer-heading" class="scroll-mt-24 py-12 sm:py-16 lg:py-20 bg-cream text-navy">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-12">
+        <h2 id="transfer-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Bank &amp; Mobile Money</h2>
+        <p class="mt-3 mb-8 text-muted font-inter text-sm sm:text-base">
+          Copy the number for your preferred method. Check the account name in your app before sending.
         </p>
+        <div class="grid md:grid-cols-2 items-stretch gap-6 lg:gap-8">
+          <article id="momo" class="transfer-card" aria-labelledby="momo-title">
+            <div class="flex justify-between items-center gap-3">
+              <div>
+                <h3 id="momo-title" class="font-bold leading-tight">MTN Mobile Money</h3>
+                <p class="provider-info mt-1 text-sm font-inter">MTN Ghana</p>
+              </div>
+              <div class="provider-logo">
+                <img src="images/logos/mtn-momo-logo.png" alt="">
+              </div>
+            </div>
+            <div class="mt-auto pt-8 pb-5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="account-label">MoMo number</p>
+                <p class="account-number" id="momo-num-text">059 303 7700</p>
+              </div>
+              <button type="button" id="momo-copy-btn" class="copy-number" data-copy="momo-num-text" aria-label="Copy MTN Mobile Money number">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i><span class="sr-only">Copy</span>
+              </button>
+            </div>
+            <div class="border-t border-navy/20 pt-4">
+              <p class="account-label">Account name</p>
+              <p class="recipient font-semibold mt-0.5">John 10:2 Foundation</p>
+            </div>
+          </article>
 
+          <article id="bank" class="transfer-card" aria-labelledby="bank-title">
+            <div class="flex justify-between items-center gap-3">
+              <div>
+                <h3 id="bank-title" class="font-bold leading-tight">Ecobank Ghana</h3>
+                <p class="provider-info mt-1 text-sm font-inter">Harper Road Branch</p>
+              </div>
+              <div class="provider-logo">
+                <img src="images/logos/ecobank-logo.png" alt="">
+              </div>
+            </div>
+            <div class="mt-auto pt-8 pb-5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="account-label">Account number</p>
+                <p class="account-number" id="bank-num-text">144 10021 34701</p>
+              </div>
+              <button type="button" id="bank-copy-btn" class="copy-number" data-copy="bank-num-text" aria-label="Copy Ecobank Ghana number">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i><span class="sr-only">Copy</span>
+              </button>
+            </div>
+            <div class="border-t border-white/30 pt-4">
+              <p class="account-label">Account name</p>
+              <p class="recipient font-semibold mt-0.5">True Worshippers Assemblies of God</p>
+            </div>
+          </article>
+        </div>
+        <p id="copy-status" role="status" class="sr-only"></p>
       </div>
     </section>
 
-
-    <!-- ═══════════════ SECTION 1: BANK & MOBILE MONEY DETAILS ═══════════════ -->
-    <section class="py-10 sm:py-14 bg-cream">
-      <div class="max-w-[980px] mx-auto px-6 md:px-8">
-        
-        <!-- Section Header -->
-        <div class="mb-6 text-left">
-          <h2 class="font-sora text-xl sm:text-3xl font-extrabold text-navy leading-tight">
-            Bank & Mobile Money
-          </h2>
+    <section id="contribution" aria-labelledby="contribution-heading" class="bg-surface text-navy border-y border-borderSubtle/60 py-12 sm:py-16 lg:py-20">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-12 grid lg:grid-cols-2 items-start gap-8 lg:gap-16">
+        <div>
+          <h2 id="contribution-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-balance">Make a Contribution</h2>
+          <p class="font-inter mt-4 text-muted leading-relaxed max-w-xl">
+            Choose how much to give and what you’d like to support. Review the details here, then complete the transfer in your bank or mobile money app.
+          </p>
+          <img src="images/hero/contribution-envelope.jpg" alt="A hand holding a white offering envelope against a golden background"
+               loading="lazy" class="mt-7 w-full aspect-[16/9] lg:aspect-[5/4] rounded-2xl object-cover object-[50%_94%]">
         </div>
 
-        <!-- Grid Cards (MTN MoMo & Ecobank Cards) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-
-          <!-- ─── CARD 1: MTN MOBILE MONEY ─── -->
-          <div class="bg-white text-navy rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-
-            
-            <div>
-              <!-- Card Header / Logo Badge -->
-              <div class="flex items-center justify-between mb-5 pt-1">
-                <div class="flex items-center gap-3">
-                  <img src="images/logos/MTN Mobile Money.png" alt="MTN Mobile Money Logo" class="w-12 h-12 object-contain shrink-0" onerror="this.src='images/logos/mtn-momo-logo.png'">
-                  <div>
-                    <span class="block font-sora text-[10px] font-bold uppercase tracking-wider text-muted">Mobile Wallet</span>
-                    <span class="font-sora text-base font-extrabold text-navy">MTN Mobile Money</span>
-                  </div>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-[#FFCC00]/20 font-sora text-[10px] font-bold text-navy uppercase tracking-wider border border-[#FFCC00]/40">MoMo</span>
-              </div>
-
-              <!-- Content Fields -->
-              <div class="space-y-3 font-inter">
-                <div class="bg-cream/60 p-3.5 rounded-xl">
-                  <span class="block font-sora text-[10px] font-bold text-muted uppercase tracking-wider mb-0.5">Account Name</span>
-                  <p class="font-sora text-sm sm:text-base font-bold text-navy">John 10:2 Foundation</p>
-                </div>
-
-                <div class="bg-navy text-white p-4 rounded-xl border border-navy shadow-inner flex items-center justify-between gap-3">
-                  <div class="overflow-hidden">
-                    <span class="block font-sora text-[10px] font-bold text-gold uppercase tracking-wider mb-0.5">MoMo Number</span>
-                    <p class="font-sora text-lg sm:text-xl font-black text-white tracking-wider" id="momo-num-text">059 303 7700</p>
-                  </div>
-                  
-                  <button 
-                    onclick="copyToClipboard('0593037700', 'momo-copy-btn')" 
-                    id="momo-copy-btn"
-                    class="shrink-0 px-3.5 py-2 rounded-none bg-gold text-navy hover:bg-gold-secondary font-sora text-[11px] font-bold uppercase tracking-wider transition-colors duration-150 flex items-center gap-1.5 cursor-pointer"
-                    aria-label="Copy Mobile Money Number"
-                  >
-                    <i class="fa-regular fa-copy text-xs"></i>
-                    <span>Copy</span>
-                  </button>
-                </div>
-
-                <div class="bg-cream/60 p-3.5 rounded-xl flex items-center justify-between">
-                  <div>
-                    <span class="block font-sora text-[10px] font-bold text-muted uppercase tracking-wider mb-0.5">Network</span>
-                    <p class="font-sora text-xs sm:text-sm font-bold text-navy">MTN Ghana</p>
-                  </div>
-                  <i class="fa-solid fa-signal text-navy/30 text-base"></i>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-
-          <!-- ─── CARD 2: ECOBANK BANK TRANSFER ─── -->
-          <div class="bg-white text-navy rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-
-
-            <div>
-              <!-- Card Header / Logo Badge -->
-              <div class="flex items-center justify-between mb-5 pt-1">
-                <div class="flex items-center gap-3">
-                  <img src="images/logos/Ecobank.jpg" alt="Ecobank Logo" class="w-12 h-12 object-contain shrink-0" onerror="this.src='images/logos/ecobank-logo.png'">
-                  <div>
-                    <span class="block font-sora text-[10px] font-bold uppercase tracking-wider text-muted">Bank Transfer</span>
-                    <span class="font-sora text-base font-extrabold text-navy">Ecobank Ghana</span>
-                  </div>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-[#005A9C]/15 font-sora text-[10px] font-bold text-[#005A9C] uppercase tracking-wider border border-[#005A9C]/30">Bank</span>
-              </div>
-
-              <!-- Content Fields -->
-              <div class="space-y-3 font-inter">
-                <div class="bg-cream/60 p-3.5 rounded-xl">
-                  <span class="block font-sora text-[10px] font-bold text-muted uppercase tracking-wider mb-0.5">Account Name</span>
-                  <p class="font-sora text-sm sm:text-base font-bold text-navy">True Worshippers Assemblies of God</p>
-                </div>
-
-                <div class="bg-cream/60 p-3.5 rounded-xl">
-                  <span class="block font-sora text-[10px] font-bold text-muted uppercase tracking-wider mb-0.5">Branch</span>
-                  <p class="font-sora text-xs sm:text-sm font-bold text-navy">Harper Road Branch</p>
-                </div>
-
-                <div class="bg-navy text-white p-4 rounded-xl border border-navy shadow-inner flex items-center justify-between gap-3">
-                  <div class="overflow-hidden">
-                    <span class="block font-sora text-[10px] font-bold text-gold uppercase tracking-wider mb-0.5">Account Number</span>
-                    <p class="font-sora text-lg sm:text-xl font-black text-white tracking-wider" id="bank-num-text">144 10021 34701</p>
-                  </div>
-                  
-                  <button 
-                    onclick="copyToClipboard('1441002134701', 'bank-copy-btn')" 
-                    id="bank-copy-btn"
-                    class="shrink-0 px-3.5 py-2 rounded-none bg-gold text-navy hover:bg-gold-secondary font-sora text-[11px] font-bold uppercase tracking-wider transition-colors duration-150 flex items-center gap-1.5 cursor-pointer"
-                    aria-label="Copy Bank Account Number"
-                  >
-                    <i class="fa-regular fa-copy text-xs"></i>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ═══════════════ SECTION 2: ONLINE GIVING FORM (CONTRIBUTION BUILDER) ═══════════════ -->
-    <section class="py-10 sm:py-14 bg-surface border-y border-navy/10 relative">
-      <div class="max-w-[620px] mx-auto px-4 sm:px-6">
-        
-        <!-- Section Header -->
-        <div class="mb-6 text-center">
-          <h2 class="font-sora text-xl sm:text-3xl font-extrabold text-navy leading-tight">
-            Make a Contribution
-          </h2>
-        </div>
-
-        <!-- Giving Form Container -->
-        <div class="bg-white rounded-2xl p-5 sm:p-7 border border-borderSubtle/80 shadow-md">
-          <form id="giving-form" onsubmit="handleGivingSubmit(event)" class="space-y-4">
-
-            <!-- Select Amount Preset Pills -->
-            <div>
-              <label class="block font-sora text-xs font-bold text-navy uppercase tracking-wider mb-2">
-                Select an amount
+        <form id="giving-form" class="space-y-5 min-w-0">
+          <fieldset class="min-w-0">
+            <legend>Transfer method</legend>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="method-option">
+                <input type="radio" class="sr-only" name="method" value="momo" checked>
+                MTN MoMo
               </label>
+              <label class="method-option">
+                <input type="radio" class="sr-only" name="method" value="bank">
+                Ecobank
+              </label>
+            </div>
+          </fieldset>
 
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="amount-presets">
-                <button 
-                  type="button" 
-                  onclick="selectPresetAmount(50, this)"
-                  class="preset-btn py-2.5 px-3 rounded-lg border border-navy/20 bg-white font-sora text-xs font-bold text-navy hover:border-navy hover:bg-navy/5 transition-all duration-200 shadow-sm cursor-pointer active:scale-95"
-                >
-                  GH₵50
-                </button>
+          <fieldset class="min-w-0">
+            <legend>Contribution amount</legend>
+            <div id="amount-presets" class="grid grid-cols-2 min-[420px]:grid-cols-4 gap-2 mb-3">
+              <button type="button" class="preset-btn" value="50" aria-pressed="false">GH₵50</button>
+              <button type="button" class="preset-btn" value="100" aria-pressed="true">GH₵100</button>
+              <button type="button" class="preset-btn" value="200" aria-pressed="false">GH₵200</button>
+              <button type="button" class="preset-btn" value="other" aria-pressed="false">Other</button>
+            </div>
+            <div class="relative">
+              <span class="absolute top-1/2 -translate-y-1/2 left-4 text-muted font-semibold" aria-hidden="true">GH₵</span>
+              <input id="custom-amount" class="giving-field" aria-label="Amount in Ghana cedis" type="number"
+                     inputmode="decimal" min="1" step="0.01" value="100" placeholder="Enter amount" required>
+            </div>
+          </fieldset>
 
-                <button 
-                  type="button" 
-                  onclick="selectPresetAmount(100, this)"
-                  class="preset-btn py-2.5 px-3 rounded-lg border border-navy/20 bg-white font-sora text-xs font-bold text-navy hover:border-navy hover:bg-navy/5 transition-all duration-200 shadow-sm cursor-pointer active:scale-95"
-                >
-                  GH₵100
-                </button>
+          <div>
+            <label for="giving-category">Giving category</label>
+            <select id="giving-category" class="giving-field" required>
+              <option value="" disabled selected>Choose a category</option>
+              <option value="Tithe">Tithe (10%)</option>
+              <option>Sunday Offering</option>
+              <option>Building &amp; Expansion Fund</option>
+              <option>Missions &amp; Outreach</option>
+              <option>Welfare &amp; Benevolence</option>
+              <option>Thanksgiving Seed</option>
+            </select>
+          </div>
 
-                <button 
-                  type="button" 
-                  onclick="selectPresetAmount(200, this)"
-                  class="preset-btn py-2.5 px-3 rounded-lg border border-navy/20 bg-white font-sora text-xs font-bold text-navy hover:border-navy hover:bg-navy/5 transition-all duration-200 shadow-sm cursor-pointer active:scale-95"
-                >
-                  GH₵200
-                </button>
-
-                <button 
-                  type="button" 
-                  onclick="selectPresetAmount('other', this)"
-                  class="preset-btn py-2.5 px-3 rounded-lg border border-navy/20 bg-white font-sora text-xs font-bold text-navy hover:border-navy hover:bg-navy/5 transition-all duration-200 shadow-sm cursor-pointer active:scale-95"
-                >
-                  Other
-                </button>
+          <details class="giving-details border-y border-borderSubtle/80">
+            <summary class="flex justify-between items-center gap-3 py-4 text-sm font-semibold">
+              Add your details (optional) <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </summary>
+            <p class="text-sm font-inter text-muted mb-4">These details appear only in your summary. The church won’t receive them through this form.</p>
+            <div class="grid sm:grid-cols-2 gap-4 pb-5">
+              <div>
+                <label for="full-name">Full name</label>
+                <input id="full-name" type="text" autocomplete="name" class="giving-field">
+              </div>
+              <div>
+                <label for="email-address">Email address</label>
+                <input id="email-address" type="email" autocomplete="email" class="giving-field">
               </div>
             </div>
+          </details>
 
-            <!-- Custom Amount Input -->
-            <div>
-              <label for="custom-amount" class="sr-only">Or enter custom amount (GH₵)</label>
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center font-sora text-xs font-bold text-navy/50 pointer-events-none">
-                  GH₵
-                </span>
-                <input 
-                  type="number" 
-                  id="custom-amount" 
-                  name="custom-amount" 
-                  min="1" 
-                  step="any" 
-                  placeholder="Or enter custom amount (GH₵)" 
-                  oninput="handleCustomAmountInput(this)"
-                  class="w-full pl-12 pr-4 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm"
-                  required
-                >
-              </div>
-            </div>
-
-            <!-- Giving Category Dropdown -->
-            <div>
-              <label for="giving-category" class="sr-only">Select giving category</label>
-              <div class="relative">
-                <select 
-                  id="giving-category" 
-                  name="giving-category" 
-                  class="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm appearance-none cursor-pointer"
-                  required
-                >
-                  <option value="" disabled selected>Select giving category</option>
-                  <option value="Tithe">Tithe (10%)</option>
-                  <option value="Sunday Offering">Sunday Offering</option>
-                  <option value="Building & Expansion Fund">Building & Expansion Fund</option>
-                  <option value="Missions & Outreach">Missions & Outreach</option>
-                  <option value="Welfare & Benevolence">Welfare & Benevolence</option>
-                  <option value="Thanksgiving Seed">Thanksgiving Seed</option>
-                </select>
-                <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-navy/60">
-                  <i class="fa-solid fa-chevron-down text-xs"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Full Name Input -->
-            <div>
-              <label for="full-name" class="sr-only">Your Full Name</label>
-              <input 
-                type="text" 
-                id="full-name" 
-                name="full-name" 
-                placeholder="Your Full Name" 
-                class="w-full px-3.5 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm"
-                required
-              >
-            </div>
-
-            <!-- Email Input -->
-            <div>
-              <label for="email-address" class="sr-only">Email (for receipt)</label>
-              <input 
-                type="email" 
-                id="email-address" 
-                name="email-address" 
-                placeholder="Email (for receipt)" 
-                class="w-full px-3.5 py-2.5 rounded-lg border border-navy/20 bg-white font-inter text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 transition-all shadow-sm"
-                required
-              >
-            </div>
-
-            <!-- Submit CTA Button -->
-            <button 
-              type="submit" 
-              class="w-full py-3.5 px-5 rounded-none bg-gold text-navy hover:bg-gold-secondary font-sora text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
-            >
-              <span>Proceed to Give</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </button>
-
-          </form>
-        </div>
-
+          <button type="submit" aria-haspopup="dialog" class="w-full bg-gold hover:bg-gold-secondary text-navy font-bold py-4 inline-flex justify-center gap-3 items-center transition-colors">
+            Review transfer details
+          </button>
+          <noscript>Enable JavaScript to review your transfer, or use the account details above.</noscript>
+        </form>
       </div>
     </section>
 
-
-    <!-- ═══════════════ SECTION 3: GIVING FAQ ═══════════════ -->
-    <section class="py-12 sm:py-16 bg-cream">
-      <div class="max-w-[980px] mx-auto px-6 md:px-8">
-        
-        <!-- Section Header -->
-        <div class="mb-8 text-left">
-          <h2 class="font-sora text-xl sm:text-3xl font-extrabold text-navy leading-tight">
-            Giving FAQ
-          </h2>
+    <section id="giving-faq" aria-labelledby="faq-heading" class="bg-cream text-navy py-12 sm:py-16 lg:py-20">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-12 grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-16">
+        <div>
+          <h2 id="faq-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Giving FAQ</h2>
+          <p class="mt-4 font-inter text-muted">Still have questions about your gift?</p>
+          <a href="contact.html" class="inline-flex gap-3 items-center font-semibold mt-3 py-1 border-b-2 border-gold hover:border-navy">
+            Contact the church
+          </a>
         </div>
-
-        <!-- FAQ Accordion Container List -->
-        <div class="space-y-3.5" id="faq-accordion">
-
-          <!-- FAQ Item 1 (Expanded by Default) -->
-          <div class="faq-accordion-item bg-surface rounded-xl sm:rounded-2xl border border-borderSubtle/60 p-4 sm:p-5 lg:px-6 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md faq-accordion--open ring-2 ring-gold/60 border-gold/50">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg bg-navy/5 text-navy font-sora font-bold text-xs flex items-center justify-center shrink-0">01</span>
-                <h4 class="font-sora text-base sm:text-lg font-bold text-navy">Is my giving secure?</h4>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-gold/15 text-navy font-sora text-xs font-bold border border-gold/30">
-                  Secure Encryption
-                </span>
-                <button class="faq-accordion-toggle w-8 h-8 rounded-full border border-navy/15 flex items-center justify-center text-navy transition-colors shrink-0" aria-label="Toggle answer">
-                  <i class="faq-accordion-icon fa-solid fa-xmark text-xs"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Expanded Body -->
-            <div class="faq-accordion-body mt-2.5 pt-2.5 border-t border-borderSubtle/30 pl-0 sm:pl-11">
-              <p class="font-inter text-muted text-xs sm:text-sm leading-relaxed mb-2">
-                Yes. All online transactions are encrypted and processed securely through our verified payment provider.
-              </p>
-              <span class="sm:hidden inline-flex items-center px-3 py-1 rounded-full bg-gold/20 text-navy font-sora text-xs font-bold border border-gold/40 mt-1">
-                Secure Encryption
-              </span>
-            </div>
-          </div>
-
-          <!-- FAQ Item 2 -->
-          <div class="faq-accordion-item bg-surface rounded-xl sm:rounded-2xl border border-borderSubtle/60 p-4 sm:p-5 lg:px-6 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg bg-navy/5 text-navy font-sora font-bold text-xs flex items-center justify-center shrink-0">02</span>
-                <h4 class="font-sora text-base sm:text-lg font-bold text-navy">Can I give regularly?</h4>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-gold/15 text-navy font-sora text-xs font-bold border border-gold/30">
-                  Recurring Schedule
-                </span>
-                <button class="faq-accordion-toggle w-8 h-8 rounded-full border border-navy/15 flex items-center justify-center text-navy transition-colors shrink-0" aria-label="Toggle answer">
-                  <i class="faq-accordion-icon fa-solid fa-plus text-xs"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Collapsed Body -->
-            <div class="faq-accordion-body mt-2.5 pt-2.5 border-t border-borderSubtle/30 pl-0 sm:pl-11 hidden">
-              <p class="font-inter text-muted text-xs sm:text-sm leading-relaxed mb-2">
-                Yes. You can set up a recurring giving schedule for tithes and offerings through your bank or mobile wallet.
-              </p>
-              <span class="sm:hidden inline-flex items-center px-3 py-1 rounded-full bg-gold/20 text-navy font-sora text-xs font-bold border border-gold/40 mt-1">
-                Recurring Schedule
-              </span>
-            </div>
-          </div>
-
-          <!-- FAQ Item 3 -->
-          <div class="faq-accordion-item bg-surface rounded-xl sm:rounded-2xl border border-borderSubtle/60 p-4 sm:p-5 lg:px-6 cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-lg bg-navy/5 text-navy font-sora font-bold text-xs flex items-center justify-center shrink-0">03</span>
-                <h4 class="font-sora text-base sm:text-lg font-bold text-navy">What does my giving support?</h4>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-gold/15 text-navy font-sora text-xs font-bold border border-gold/30">
-                  Ministry Impact
-                </span>
-                <button class="faq-accordion-toggle w-8 h-8 rounded-full border border-navy/15 flex items-center justify-center text-navy transition-colors shrink-0" aria-label="Toggle answer">
-                  <i class="faq-accordion-icon fa-solid fa-plus text-xs"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Collapsed Body -->
-            <div class="faq-accordion-body mt-2.5 pt-2.5 border-t border-borderSubtle/30 pl-0 sm:pl-11 hidden">
-              <p class="font-inter text-muted text-xs sm:text-sm leading-relaxed mb-2">
-                Tithes, building fund, outreach missions, youth &amp; children programs, and church welfare initiatives across the community.
-              </p>
-              <span class="sm:hidden inline-flex items-center px-3 py-1 rounded-full bg-gold/20 text-navy font-sora text-xs font-bold border border-gold/40 mt-1">
-                Ministry Impact
-              </span>
-            </div>
-          </div>
-
+        <div id="faq-accordion" class="border-y border-borderSubtle divide-y divide-borderSubtle">
+          <details name="giving-questions" class="giving-details" open>
+            <summary>How do I complete my gift? <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i></summary>
+            <p>Copy the MTN MoMo or Ecobank number above. Enter it in your payment app and check that the recipient matches the account name shown for that method. Use your giving category as the transfer reference.</p>
+          </details>
+          <details name="giving-questions" class="giving-details">
+            <summary>Does this page process my payment? <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i></summary>
+            <p>The form prepares a summary for you. Only your bank or mobile wallet completes the transfer. This page does not request your PIN or issue a receipt.</p>
+          </details>
+          <details name="giving-questions" class="giving-details">
+            <summary>Can I give regularly? <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i></summary>
+            <p>You can return here for each gift. For automatic transfers, ask your bank or mobile wallet provider about scheduling options.</p>
+          </details>
+          <details name="giving-questions" class="giving-details">
+            <summary>What does my giving support? <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i></summary>
+            <p>Gifts support church ministries, building projects, outreach, programmes for children and young people, and welfare assistance in the community.</p>
+          </details>
         </div>
-
       </div>
     </section>
-
   </main>
 
-
-  <!-- ═══════════════ PROCEED TO GIVE CONFIRMATION MODAL ═══════════════ -->
-  <div id="giving-modal" onclick="if(event.target === this) closeGivingModal()" class="fixed inset-0 z-[2000] hidden flex items-center justify-center p-4 sm:p-6 bg-navy/80 transition-opacity duration-200 opacity-0 pointer-events-none">
-    <div class="bg-white rounded-none max-w-md w-full shadow-2xl relative p-6 sm:p-8" id="giving-modal-content">
-      
-      <!-- Close Button -->
-      <button onclick="closeGivingModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-muted hover:text-navy transition-colors cursor-pointer" aria-label="Close modal">
-        <i class="fa-solid fa-xmark text-sm"></i>
-      </button>
-
-      <!-- Modal Header -->
-      <div class="mb-5 pr-6">
-        <span class="block font-sora text-[10px] font-bold text-navy uppercase tracking-normal mb-0">True Worshippers A/G</span>
-        <h3 class="font-sora text-lg sm:text-xl font-extrabold text-navy leading-snug">Contribution Summary</h3>
+  <dialog id="giving-modal" aria-labelledby="summary-heading" class="m-auto bg-white text-navy w-[min(92vw,32rem)] max-h-[92dvh] rounded-2xl backdrop:bg-navy/75">
+    <div class="p-4 sm:p-8">
+      <div class="flex justify-between items-center gap-3">
+        <h2 id="summary-heading" class="text-xl sm:text-2xl font-bold tracking-tight">Contribution Summary</h2>
+        <form method="dialog">
+          <button aria-label="Close summary" class="w-10 h-10 grid place-items-center text-lg hover:bg-cream">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </form>
       </div>
-
-      <!-- Summary Details -->
-      <div class="border-y border-borderSubtle/60 py-3.5 mb-5 space-y-2.5 font-inter text-xs sm:text-sm">
-        <div class="flex justify-between items-center">
-          <span class="text-muted">Amount:</span>
-          <span class="font-sora text-base sm:text-lg font-black text-navy" id="modal-summary-amount">GH₵0.00</span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-muted">Category:</span>
-          <span class="font-sora font-bold text-navy" id="modal-summary-category">-</span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-muted">Giver Name:</span>
-          <span class="font-medium text-navy" id="modal-summary-name">-</span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-muted">Email:</span>
-          <span class="font-medium text-navy/80 truncate max-w-[200px]" id="modal-summary-email">-</span>
-        </div>
+      <div class="mt-4 rounded-xl p-4 bg-navy text-white">
+        <p id="summary-method" class="text-sm font-semibold text-gold"></p>
+        <p id="modal-summary-amount" class="text-2xl sm:text-3xl font-bold mt-1 break-words"></p>
       </div>
-
-      <!-- Instructions Box -->
-      <div class="bg-cream/60 p-4 mb-6 border border-borderSubtle/40">
-        <h4 class="font-sora text-[11px] font-bold uppercase tracking-wider text-navy mb-2 flex items-center gap-2">
-          <i class="fa-solid fa-mobile-screen text-xs text-navy/70"></i>
-          <span>Mobile Money Steps</span>
-        </h4>
-        <ol class="list-decimal list-inside text-xs text-navy/80 space-y-1.5 leading-relaxed font-inter">
-          <li>Dial <strong class="font-bold text-navy">*170#</strong> on your phone</li>
-          <li>Select <strong class="font-bold text-navy">Transfer Money</strong> &rarr; <strong class="font-bold text-navy">MoMo User</strong></li>
-          <li>Number: <strong class="font-bold text-navy">059 303 7700</strong> (John 10:2 Foundation)</li>
-          <li>Amount: <strong class="font-bold text-navy" id="modal-instruction-amount">GH₵0</strong></li>
-          <li>Reference: <strong class="font-bold text-navy" id="modal-instruction-ref">Tithe</strong></li>
-          <li>Authorize with your MoMo PIN</li>
-        </ol>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row gap-3">
-        <button 
-          onclick="copyToClipboard('0593037700', 'modal-copy-momo')" 
-          id="modal-copy-momo"
-          class="flex-1 py-3 px-4 rounded-none bg-navy text-white hover:bg-gold hover:text-navy font-sora text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <i class="fa-regular fa-copy text-xs"></i>
-          <span>Copy MoMo Number</span>
+      <dl class="divide-y divide-borderSubtle/70 mt-3">
+        <div><dt>Account name</dt><dd id="summary-recipient"></dd></div>
+        <div><dt id="summary-detail-label"></dt><dd id="summary-detail"></dd></div>
+        <div><dt id="summary-number-label"></dt><dd id="summary-number" class="select-all"></dd></div>
+        <div><dt>Reference</dt><dd id="modal-summary-category"></dd></div>
+        <div hidden><dt>Full name</dt><dd id="modal-summary-name"></dd></div>
+        <div hidden><dt>Email</dt><dd id="modal-summary-email"></dd></div>
+      </dl>
+      <p id="summary-instructions" class="my-4 text-sm text-muted leading-relaxed font-inter"></p>
+      <div class="flex flex-col sm:flex-row-reverse gap-3">
+        <button type="button" id="summary-copy" data-copy="summary-number" class="bg-gold hover:bg-gold-secondary py-3.5 px-4 font-bold text-sm flex-1 inline-flex items-center justify-center gap-2">
+          <span>Copy number</span>
         </button>
-        
-        <button 
-          onclick="completeGivingSimulation()" 
-          class="flex-1 py-3 px-4 rounded-none bg-gold text-navy hover:bg-gold-secondary font-sora text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <i class="fa-solid fa-check text-xs"></i>
-          <span>Payment Made</span>
-        </button>
+        <form method="dialog">
+          <button class="w-full py-3.5 px-5 border border-navy hover:bg-cream font-semibold text-sm">Edit details</button>
+        </form>
       </div>
-
+      <p role="status" class="sr-only"></p>
     </div>
-  </div>
-
-
-  <!-- ═══════════════ TOAST NOTIFICATION CONTAINER ═══════════════ -->
-  <div id="toast-container" class="fixed bottom-6 left-6 z-[3000] flex flex-col gap-2 pointer-events-none"></div>
+  </dialog>
 
 
   <!-- ═══════════════ FOOTER ═══════════════ -->

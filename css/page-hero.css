@@ -1,0 +1,77 @@
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background-color: #01000f;
+}
+.page-hero > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #01000f 36%, rgba(1,0,15,.82) 47%, rgba(1,0,15,.08) 76%);
+}
+.page-hero__content {
+  max-width: 1280px;
+  margin: auto;
+  padding: clamp(3.5rem, 6vw, 5rem) 3rem;
+}
+.page-hero h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  max-width: 57%;
+}
+.page-hero__description {
+  margin-top: 1rem;
+  max-width: min(28rem, 50%);
+  font: 400 1.125rem/1.6 Inter, sans-serif;
+  color: rgba(255,255,255,.92);
+  text-wrap: pretty;
+}
+.page-hero__links {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.page-hero__links a {
+  padding: .875rem 0;
+  transition: color .2s, background .2s;
+}
+.page-hero__links a:first-child {
+  padding-inline: 1.375rem;
+  background: #fccf1c;
+  color: #01000f;
+}
+.page-hero__links a:first-child:hover { background: #ffdb58; }
+.page-hero__links a + a {
+  text-decoration: underline;
+  text-decoration-color: #fccf1c;
+  text-underline-offset: .36em;
+}
+.page-hero__links a + a:hover { color: #fccf1c; }
+.page-hero__links a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .page-hero > img { width: 100%; }
+  .page-hero::before { background: linear-gradient(90deg, rgba(1,0,15,.94), rgba(1,0,15,.53)); }
+  .page-hero__content { padding-inline: 1.5rem; }
+  .page-hero h1 { max-width: 30rem; }
+  .page-hero__description { max-width: 24rem; font-size: 1rem; }
+  .page-hero__links { column-gap: 1rem; }
+  .page-hero__links a:first-child { padding-inline: 1rem; }
+}

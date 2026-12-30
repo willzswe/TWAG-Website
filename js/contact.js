@@ -1,35 +1,30 @@
-/**
- * contact.js — True Worshippers A/G
- * Handles: Toast notifications & contact form submission handler
- */
+const form = document.getElementById('contact-form');
+const statusLine = document.getElementById('contact-status');
+const recipient = document.getElementById('office-email').href;
+const message = form.elements.message;
 
-function showToast(message, type = "success") {
-  const container = document.getElementById("toast-container");
-  if (!container) return;
-
-  const toast = document.createElement("div");
-  toast.className = `px-4 py-3 rounded-none font-sora text-xs font-semibold text-white shadow-lg transition-opacity duration-200 opacity-0 flex items-center gap-2 pointer-events-auto ${
-    type === "success" ? "bg-navy text-white border border-white/20" : "bg-red-900 text-white"
-  }`;
-  toast.innerHTML = `<i class="fa-solid ${type === "success" ? "fa-check text-gold" : "fa-circle-info"}"></i> <span>${message}</span>`;
-
-  container.appendChild(toast);
-
-  requestAnimationFrame(() => {
-    toast.classList.remove("opacity-0");
-  });
-
-  setTimeout(() => {
-    toast.classList.add("opacity-0");
-    setTimeout(() => toast.remove(), 200);
-  }, 3000);
+function readDraft() {
+  const data = new FormData(form);
+  const phone = data.get('phone-number').trim();
+  const body = [
+    data.get('message').trim(),
+    '',
+    data.get('full-name').trim(),
+    data.get('email-address').trim()
+  ];
+  if (phone) body.push(phone);
+  return { subject: data.get('enquiry-type'), body: body.join('\r\n') };
 }
 
-function handleContactSubmit(event) {
+message.addEventListener('input', () => {
+  message.setCustomValidity(message.value.trim() ? '' : 'Please enter your message.');
+});
+form.addEventListener('input', () => { statusLine.textContent = ''; });
+form.addEventListener('submit', event => {
   event.preventDefault();
-  const nameInput = document.getElementById("full-name");
-  const name = nameInput ? nameInput.value : "there";
-  showToast(`Thank you, ${name}! Your message has been sent to True Worshippers A/G.`);
-  const form = document.getElementById("contact-form");
-  if (form) form.reset();
-}
+  const { subject, body } = readDraft();
+  statusLine.textContent = 'If your email app didn’t open, contact us at ' + recipient.slice(7) + '.';
+  window.location.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+
+form.querySelector('[type="submit"]').disabled = false;

@@ -1,82 +1,95 @@
-/**
- * events.js — True Worshippers A/G
- * Handles: YouTube embed player, share modal, copy URL & live countdown timer
- */
-
-function loadYtVideo(container, videoId) {
-  container.innerHTML = `<iframe class="w-full h-full rounded-xl" src="https://www.youtube.com/embed/${videoId}?autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-}
-
-function openShareModal() {
-  const modal = document.getElementById('share-modal');
-  const card = document.getElementById('share-modal-card');
-  if (modal && card) {
-    modal.classList.remove('opacity-0', 'pointer-events-none');
-    modal.classList.add('opacity-100');
-    card.classList.remove('scale-95');
-    card.classList.add('scale-100');
-  }
-}
-
-function closeShareModal() {
-  const modal = document.getElementById('share-modal');
-  const card = document.getElementById('share-modal-card');
-  if (modal && card) {
-    modal.classList.remove('opacity-100');
-    modal.classList.add('opacity-0', 'pointer-events-none');
-    card.classList.remove('scale-100');
-    card.classList.add('scale-95');
-  }
-}
-
-function copyLiveUrlInput(btn) {
-  const liveUrl = 'https://www.youtube.com/live/zW2XDNE0pM4?si=1mr8cuXtIdQCmj3d';
-  navigator.clipboard.writeText(liveUrl).then(() => {
-    const copyBtn = document.getElementById('copy-modal-btn');
-    if (copyBtn) {
-      copyBtn.textContent = 'Copied!';
-      copyBtn.classList.remove('bg-gold', 'text-navy');
-      copyBtn.classList.add('bg-green-500', 'text-white');
-      setTimeout(() => {
-        copyBtn.textContent = 'Copy';
-        copyBtn.classList.remove('bg-green-500', 'text-white');
-        copyBtn.classList.add('bg-gold', 'text-navy');
-      }, 2000);
+function initLiveLink() {
+  const copy = document.getElementById('copy-live');
+  const channel = document.getElementById('live-channel');
+  const label = copy.querySelector('span');
+  let reset;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(channel.href);
+      label.textContent = 'Copied!';
+      clearTimeout(reset);
+      reset = setTimeout(() => { label.textContent = 'Copy link'; }, 2500);
+    } catch {
+      window.prompt('Copy the Sunday broadcast link', channel.href);
     }
-  }).catch(() => {
-    alert('Live stream URL: ' + liveUrl);
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initLiveLink();
+});
+
+// Ghana observes GMT year-round. Keep the schedule independent of the visitor's clock zone.
+function sundayService(now) {
+  const start = new Date(now);
+  start.setUTCDate(start.getUTCDate() + (7 - start.getUTCDay()) % 7);
+  start.setUTCHours(8, 30, 0, 0);
+  const duration = 3.5 * 60 * 60 * 1000;
+  if (now >= start.getTime() + duration) {
+    start.setUTCDate(start.getUTCDate() + 7);
+  }
+  return { start, end: new Date(start.getTime() + duration), inProgress: now >= start };
+}
+
+function serviceCalendarUrl(start, end) {
+  const stamp = date => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const event = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TWAG//Sunday Service//EN',
+    'BEGIN:VEVENT',
+    'UID:sunday-' + stamp(start) + '@twag-website.vercel.app',
+    'DTSTAMP:' + stamp(new Date()),
+    'DTSTART:' + stamp(start),
+    'DTEND:' + stamp(end),
+    'SUMMARY:Sunday Service at True Worshippers A/G',
+    'LOCATION:Main Sanctuary\\, Old Tafo-Abono\\, Kumasi\\, Ghana',
+    'END:VEVENT', 'END:VCALENDAR', ''
+  ].join('\r\n');
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(event);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const timer = document.getElementById('service-timer');
+  if (!timer) return;
+
+  const heading = document.getElementById('service-heading');
+  const date = document.getElementById('service-date');
+  const calendar = document.getElementById('service-calendar');
+  const digits = timer.querySelectorAll('.service-digit span');
+  const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'UTC' });
+
+  let wasInProgress;
+
   function updateCountdown() {
     const now = new Date();
-    const nextSunday = new Date();
-    nextSunday.setDate(now.getDate() + ((7 - now.getDay()) % 7 || 7));
-    nextSunday.setHours(8, 30, 0, 0);
-
-    if (now > nextSunday) {
-      nextSunday.setDate(nextSunday.getDate() + 7);
+    const { start, end, inProgress } = sundayService(now);
+    if (date.dateTime !== start.toISOString()) {
+      date.dateTime = start.toISOString();
+      date.textContent = dateFormat.format(start);
+      calendar.href = serviceCalendarUrl(start, end);
     }
 
-    const diff = nextSunday - now;
+    if (wasInProgress !== inProgress) {
+      heading.textContent = inProgress ? 'Sunday Service in Progress' : 'Sunday Service Countdown';
+      wasInProgress = inProgress;
+      timer.hidden = inProgress;
+      calendar.hidden = inProgress;
+    }
+    if (inProgress) return;
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-    const daysEl = document.getElementById('cd-days');
-    const hoursEl = document.getElementById('cd-hours');
-    const minsEl = document.getElementById('cd-mins');
-    const secsEl = document.getElementById('cd-secs');
-
-    if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
-    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
-    if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
-    if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
+    const seconds = Math.ceil((start - now) / 1000);
+    const values = [
+      Math.floor(seconds / 86400),
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60
+    ];
+    digits.forEach((digit, i) => {
+      const value = String(values[i]).padStart(2, '0');
+      if (digit.textContent !== value) digit.textContent = value;
+    });
   }
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
+  document.addEventListener('visibilitychange', updateCountdown);
 });
