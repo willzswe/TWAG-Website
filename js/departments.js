@@ -195,15 +195,18 @@ function openExecModal(deptKey) {
   document.getElementById('modal-dept-category').textContent = data.category;
 
   const container = document.getElementById('modal-exec-list');
+  container.className = data.executives.length <= 2
+    ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[65vh] overflow-y-auto pr-1'
+    : 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-h-[65vh] overflow-y-auto pr-1';
   container.innerHTML = data.executives.map(exec => `
-    <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-cream border border-borderSubtle/60 hover:border-gold/50 transition-all">
-      ${exec.photo 
-        ? `<img src="${exec.photo}" alt="${exec.name}" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-gold/40 shadow-sm">`
-        : `<div class="w-14 h-14 rounded-xl bg-navy text-gold font-sora text-base font-extrabold flex items-center justify-center shrink-0 border border-gold/40 shadow-sm">${exec.initials || 'HF'}</div>`
+    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-navy border border-borderSubtle/60 hover:border-gold/60 shadow-md transition-all group">
+      ${exec.photo
+        ? `<img src="${exec.photo}" alt="${exec.name}" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105">`
+        : `<div class="w-full h-full flex items-center justify-center bg-navy text-gold font-sora text-4xl font-extrabold pb-12">${exec.initials || 'HF'}</div>`
       }
-      <div>
-        <h4 class="font-sora text-base font-bold text-navy">${exec.name}</h4>
-        <p class="font-inter text-xs text-muted font-medium">${exec.role}</p>
+      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent pt-16 pb-4 px-4">
+        <h4 class="font-sora text-base font-bold text-white leading-snug">${exec.name}</h4>
+        <p class="font-inter text-xs text-gold font-semibold uppercase tracking-wide mt-0.5">${exec.role}</p>
       </div>
     </div>
   `).join('');

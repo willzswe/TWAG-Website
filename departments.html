@@ -836,7 +836,7 @@
 
   <!-- ═══════════════ EXECUTIVE MODAL SYSTEM ═══════════════ -->
   <div id="exec-modal" class="fixed inset-0 z-[2000] bg-navy/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeExecModal()">
-    <div id="exec-modal-card" class="bg-surface border border-borderSubtle/80 rounded-3xl shadow-2xl max-w-xl w-full p-6 sm:p-8 transform scale-95 transition-transform duration-300 relative overflow-hidden">
+    <div id="exec-modal-card" class="bg-surface border border-borderSubtle/80 rounded-3xl shadow-2xl max-w-3xl w-full p-6 sm:p-8 transform scale-95 transition-transform duration-300 relative overflow-hidden">
       
       <!-- Modal Header -->
       <div class="flex items-center justify-between border-b border-borderSubtle/40 pb-4 mb-6">
@@ -850,7 +850,7 @@
       </div>
 
       <!-- Modal Body (Executives List Container) -->
-      <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-1" id="modal-exec-list">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-h-[65vh] overflow-y-auto pr-1" id="modal-exec-list">
         <!-- Dynamically injected via JavaScript -->
       </div>
 
