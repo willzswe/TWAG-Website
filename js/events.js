@@ -57,7 +57,7 @@ function initBroadcast() {
     if (pending || document.hidden) return;
     pending = true;
     try {
-      const response = await fetch('/api/live', { signal: AbortSignal.timeout(10000) });
+      const response = await fetch('/api/live', { signal: AbortSignal.timeout(18000) });
       if (!response.ok) throw new Error('Broadcast unavailable');
       const stream = await response.json();
       if (!/^[\w-]{11}$/.test(stream?.id || '') || typeof stream.live !== 'boolean' || !stream.title) {

@@ -101,10 +101,9 @@ const churchVideos = [
 
 function renderChurchVideos() {
   const gallery = document.querySelector('[data-church-videos]');
-  for (const { id, title, detail, duration, fallback, thumbnail = 'maxresdefault' } of churchVideos) {
+  for (const video of churchVideos) {
     const card = document.createElement('a');
     card.className = 'group flex flex-col min-w-0 focus-visible:outline-offset-4 message-cover';
-    card.href = 'https://www.youtube.com/watch?v=' + id;
     card.innerHTML = `
       <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-navy">
         <img alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105">
@@ -112,19 +111,74 @@ function renderChurchVideos() {
         <span class="absolute left-3 bottom-3 w-10 h-10 grid place-items-center bg-gold text-navy rounded-full group-hover:bg-white transition-colors">
           <i class="fa-solid fa-play text-sm" aria-hidden="true"></i>
         </span>
-        <span class="absolute bottom-3 right-3 bg-black/85 text-white text-xs px-2 py-1 rounded font-inter font-semibold">${duration}</span>
+        <span class="absolute bottom-3 right-3 bg-black/85 text-white text-xs px-2 py-1 rounded font-inter font-semibold" data-duration></span>
       </div>
-      <h3 class="font-bold text-lg leading-snug mt-4">${title}</h3>
-      <span class="block mt-1.5 mb-3 font-inter text-sm opacity-80">${detail}</span>
+      <h3 class="font-bold text-lg leading-snug mt-4"></h3>
+      <span class="block mt-1.5 mb-3 font-inter text-sm opacity-80" data-detail></span>
       <span class="mt-auto text-sm font-semibold group-hover:underline underline-offset-4">Play video</span>`;
-    const image = card.querySelector('img');
-    image.addEventListener('error', () => {
-      image.src = 'images/' + fallback + (fallback.endsWith('.webp') ? '' : '.jpg');
-    }, {once: true});
-    image.src = 'https://i.ytimg.com/vi/' + id + '/' + thumbnail + '.jpg';
+    updateMessageCard(card, video);
     gallery.append(card);
   }
 }
 
+function updateMessageCard(card, video) {
+  const { id, title, duration, detail = 'True Worshippers A/G', thumbnail = 'maxresdefault' } = video;
+  card.querySelector('h3').textContent = title;
+  card.querySelector('[data-duration]').textContent = duration;
+  card.querySelector('[data-detail]').textContent = detail;
+  const url = 'https://www.youtube.com/watch?v=' + id;
+  if (card.href === url) return;
+  card.href = url;
+  const image = card.querySelector('img');
+  const base = 'https://i.ytimg.com/vi/' + id + '/';
+  const fallback = video.fallback || 'hero/hero-worship';
+  const alternatives = [base + 'hqdefault.jpg', 'images/' + fallback + (fallback.endsWith('.webp') ? '' : '.jpg')];
+  image.onerror = () => {
+    image.src = alternatives.shift();
+    if (!alternatives.length) image.onerror = null;
+  };
+  image.src = base + thumbnail + '.jpg';
+}
+
+function syncChurchVideos() {
+  if (location.protocol === 'file:') return;
+  const cards = document.querySelectorAll('[data-church-videos] .message-cover');
+  // Stop at the existing catalogue so previously removed videos stay out of the gallery.
+  const existing = new Set(['PVX0V37u11s', '6-nT6eo5vvA', 'AyH18x_Lf5k', ...churchVideos.map(video => video.id)]);
+  let pending = false;
+
+  async function refresh() {
+    if (pending || document.hidden) return;
+    pending = true;
+    try {
+      const response = await fetch('/api/messages', { signal: AbortSignal.timeout(18000) });
+      if (!response.ok) return;
+      const uploads = await response.json();
+      if (!Array.isArray(uploads) || !uploads.length) return;
+      const recent = [];
+      for (const video of uploads) {
+        if (!/^[\w-]{11}$/.test(video?.id || '') || typeof video.title !== 'string' ||
+            !video.title.trim() || !/^\d+(:\d{2}){1,2}$/.test(video.duration)) return;
+        if (existing.has(video.id)) break;
+        recent.push(video);
+      }
+      // Keep Deacon Kingsley Sarfo first. Reuse the links so player events and focus survive refreshes.
+      const rotation = [...recent, ...churchVideos.slice(1)];
+      updateMessageCard(cards[1], rotation[0]);
+      updateMessageCard(cards[2], rotation[1]);
+    } catch {
+      // Retain the last good selection if YouTube or the site endpoint is unavailable.
+    } finally {
+      pending = false;
+    }
+  }
+
+  refresh();
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('online', refresh);
+}
+
 renderChurchVideos();
 initMessagePlayer();
+syncChurchVideos();

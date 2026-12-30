@@ -28,6 +28,7 @@
 
 ### 5. Events & Live Stream (`events.html`)
 - **Live Sunday Countdown**: Real-time automated countdown timer to the next Sunday 8:30 AM Service (`js/events.js`).
+- **Church Messages** on Events and Devotions keeps Deacon Kingsley Sarfo’s story first. Each visible page checks `/api/messages` every minute for new public uploads on the channel’s Videos tab. The two newest uploads since automatic updates began replace the other selections. Shorts and livestreams have separate tabs on YouTube.
 - **Watch Us Live** checks the church’s YouTube channel every minute while the Events tab is visible. The card, embedded player and copy link follow the active public broadcast or the latest replay. The homepage Watch Live button opens the channel’s live URL directly.
 - **Upcoming Events Calendar**: Details on upcoming church conferences, revivals, and community outreach.
 
@@ -86,13 +87,13 @@ TWAG/
 - **Styling**: Tailwind CSS (v3 via CDN + custom configuration)
 - **Typography**: Google Fonts (*Cinzel*, *Sora*, *Inter*)
 - **Icons**: FontAwesome v6 (Free)
-- **Deployment**: Vercel with a Node.js function at `/api/live`
+- **Deployment**: Vercel with Node.js functions at `/api/live` and `/api/messages`
 
 ---
 
 ## Running Locally
 
-Run `vercel dev` from the project root to include `api/live.mjs`. The function reads the public YouTube live page and caches the result for 45 seconds on Vercel. If YouTube blocks the request or changes the page format, the card keeps a replay available. Check the endpoint with `node --test tests/live.test.mjs`.
+Run `vercel dev` from the project root to run both YouTube endpoints. Vercel caches live status for 45 seconds and regular uploads for 60 seconds. If YouTube blocks the request or changes the page format, visitors can still watch the selected videos and replay. Check both endpoints with `node --test tests/live.test.mjs`.
 
 The static previews below show the fallback replay. The direct YouTube links work in both modes.
 
